@@ -170,10 +170,23 @@ pub fn ingest_directory(
     kg: &DprKnowledgeGraph,
     opts: &IngestOptions,
 ) -> Result<IngestSummary> {
+    ingest_directory_with_progress(root, kg, opts, |_, _, _| {})
+}
+
+pub fn ingest_directory_with_progress<F>(
+    root: &Path,
+    kg: &DprKnowledgeGraph,
+    opts: &IngestOptions,
+    mut on_file: F,
+) -> Result<IngestSummary>
+where
+    F: FnMut(usize, usize, &str),
+{
     let files = discover_dpr_files(root)?;
-    eprintln!("[Ingest] discovered {} files", files.len());
+    let total_files = files.len();
+    eprintln!("[Ingest] discovered {total_files} files");
     let mut summary = IngestSummary {
-        files_discovered: files.len(),
+        files_discovered: total_files,
         ..Default::default()
     };
 
@@ -188,7 +201,8 @@ pub fn ingest_directory(
         }
     });
 
-    for f in files {
+    for (idx, f) in files.iter().enumerate() {
+        on_file(idx + 1, total_files, &f.filename);
         eprintln!("[Ingest] processing {} ({:?}, {} MB)...", f.filename, f.source_format, f.size_bytes / (1024 * 1024));
         let size_mb = f.size_bytes / (1024 * 1024);
         if matches!(f.source_format, SourceFormat::PdfDigital)

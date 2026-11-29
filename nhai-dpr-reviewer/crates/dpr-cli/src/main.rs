@@ -1,7 +1,10 @@
 use anyhow::Result;
 use clap::{Parser, Subcommand};
-use dpr_hitl::{export_all_reports, render_html_workbench, serve_live_workbench, LiveWorkbenchState};
-use dpr_ingest::{ingest_directory, IngestOptions};
+use dpr_hitl::{
+    bind_live_server, export_all_reports, render_html_workbench, serve_bound_workbench,
+    LiveWorkbenchState,
+};
+use dpr_ingest::{ingest_directory_with_progress, IngestOptions};
 use dpr_kg::DprKnowledgeGraph;
 use dpr_rag_llm::{
     enrich_observations_with_local_llm, hybrid_retrieve_clauses, seed_default_normative_corpus,
@@ -96,14 +99,14 @@ fn main() -> Result<()> {
             };
 
             let server_handle = if let Some(ref addr) = serve {
-                let addr_cl = addr.clone();
+                let server = bind_live_server(addr)?;
                 let title_cl = title.clone();
                 let kg_cl = Arc::clone(&kg);
                 let st_cl = Arc::clone(&live_state);
                 let crops_serve = out.join("crops");
                 let handle = std::thread::spawn(move || {
-                    let _ = serve_live_workbench(
-                        &addr_cl,
+                    let _ = serve_bound_workbench(
+                        server,
                         &title_cl,
                         kg_cl,
                         st_cl,
@@ -152,7 +155,7 @@ fn main() -> Result<()> {
             push_progress(15, "Ingestion", &format!("Ingesting DPR files from {}...", input.display()));
             let ingest_summary = {
                 let guard = kg.lock().map_err(|_| anyhow::anyhow!("kg lock poisoned"))?;
-                ingest_directory(
+                ingest_directory_with_progress(
                     &input,
                     &guard,
                     &IngestOptions {
@@ -160,6 +163,10 @@ fn main() -> Result<()> {
                         max_pages_per_pdf: None,
                         pdfium_dll_path,
                         crops_dir: Some(crops_dir.clone()),
+                    },
+                    |done, total, fname| {
+                        let pct = 15 + ((done.saturating_sub(1) * 40) / total.max(1)) as u8;
+                        push_progress(pct, "Ingestion", &format!("[{done}/{total}] {fname}"));
                     },
                 )?
             };

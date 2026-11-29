@@ -630,27 +630,36 @@ function updateSteps(pct){{
     els[j].className = 'step' + (pct >= 100 || j < activeIdx ? ' done' : (j === activeIdx ? ' active' : ''));
   }}
 }}
+var inFlight = false;
 function poll(){{
+  if(inFlight) return;
+  inFlight = true;
   var xhr = new XMLHttpRequest();
   xhr.open('GET', '/api/progress?t=' + Date.now(), true);
+  xhr.timeout = 3000;
   xhr.onreadystatechange = function(){{
-    if(xhr.readyState === 4 && xhr.status === 200){{
-      try{{
-        var d = JSON.parse(xhr.responseText);
-        document.getElementById('bar').style.width = Math.max(4, d.percent) + '%';
-        document.getElementById('pct').textContent = d.percent + '%';
-        document.getElementById('stage').textContent = d.stage;
-        document.getElementById('detail').textContent = d.error ? ('Error: ' + d.error) : d.detail;
-        updateSteps(d.percent);
-        var lg = document.getElementById('logs');
-        if(d.logs && d.logs.length){{ lg.textContent = d.logs.join('\n'); lg.scrollTop = lg.scrollHeight; }}
-        if(d.done){{ setTimeout(function(){{ window.location.reload(); }}, 450); return; }}
-      }}catch(e){{}}
+    if(xhr.readyState === 4){{
+      inFlight = false;
+      if(xhr.status === 200){{
+        try{{
+          var d = JSON.parse(xhr.responseText);
+          document.getElementById('bar').style.width = Math.max(4, d.percent) + '%';
+          document.getElementById('pct').textContent = d.percent + '%';
+          document.getElementById('stage').textContent = d.stage;
+          document.getElementById('detail').textContent = d.error ? ('Error: ' + d.error) : d.detail;
+          updateSteps(d.percent);
+          var lg = document.getElementById('logs');
+          if(d.logs && d.logs.length){{ lg.textContent = d.logs.join('\n'); lg.scrollTop = lg.scrollHeight; }}
+          if(d.done){{ clearInterval(timer); setTimeout(function(){{ window.location.reload(); }}, 350); }}
+        }}catch(e){{}}
+      }}
     }}
-    if(xhr.readyState === 4) setTimeout(poll, 700);
   }};
+  xhr.onerror = function(){{ inFlight = false; }};
+  xhr.ontimeout = function(){{ inFlight = false; }};
   xhr.send();
 }}
+var timer = setInterval(poll, 700);
 poll();
 </script></body></html>"#
     )
@@ -687,6 +696,24 @@ pub fn serve_live_workbench(
 ) -> Result<()> {
     let server = Server::http(bind_addr).map_err(|e| anyhow::anyhow!("{e}"))?;
     println!("HITL Workbench listening at http://{bind_addr}/ (Ctrl+C to stop)");
+    serve_bound_workbench(server, project_title, kg, state, crops_dir)
+}
+
+/// Bind the HTTP listener synchronously so callers can open the browser immediately.
+pub fn bind_live_server(bind_addr: &str) -> Result<Server> {
+    let server = Server::http(bind_addr).map_err(|e| anyhow::anyhow!("{e}"))?;
+    println!("HITL Workbench listening at http://{bind_addr}/ (Ctrl+C to stop)");
+    Ok(server)
+}
+
+/// Serve loop on an already-bound `tiny_http::Server`.
+pub fn serve_bound_workbench(
+    server: Server,
+    project_title: &str,
+    kg: Arc<Mutex<DprKnowledgeGraph>>,
+    state: Arc<Mutex<LiveWorkbenchState>>,
+    crops_dir: Option<&Path>,
+) -> Result<()> {
     let progress_html = render_live_progress_html(project_title);
     for mut request in server.incoming_requests() {
         let url = request.url().to_string();
