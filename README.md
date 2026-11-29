@@ -1,11 +1,9 @@
-<div align="center">
+<p align="center">
+  <img src="assets/logo-light.png#gh-light-mode-only" alt="NHAI DPR Reviewer Logo" width="160">
+  <img src="assets/logo-dark.png#gh-dark-mode-only" alt="NHAI DPR Reviewer Logo" width="160">
+</p>
 
-![NHAI DPR Reviewer Logo](assets/logo-light.png#gh-light-mode-only)
-![NHAI DPR Reviewer Logo](assets/logo-dark.png#gh-dark-mode-only)
-
-</div>
-
-# NHAI Hackathon 8.0 — AI-Enabled DPR Review & Validation System
+# DRISHTI — AI-Enabled NHAI DPR Review & Validation System
 
 > **Status:** **IMPLEMENTED & VERIFIED** (`14/14` workspace tests passed | Windows 7 SP1 / 10 / 11 Portable | 100% Offline Local AI)  
 > **Target Deadline:** **07 December 2026 at 11:00 AM IST** (NHAI Public Notice — Hackathon 8.0)

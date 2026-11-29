@@ -9,6 +9,8 @@ use std::path::Path;
 use std::sync::{Arc, Mutex};
 use tiny_http::{Header, Method, Response, Server};
 
+const LOGO_DARK_PNG: &[u8] = include_bytes!("../../../../assets/logo-dark.png");
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ReportSummary {
     pub project_title: String,
@@ -345,7 +347,8 @@ pub fn render_html_workbench(summary: &ReportSummary, obs: &[ReviewObservation])
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>NHAI DPR Scrutiny Workbench — {title}</title>
+<link rel="icon" type="image/png" href="/logo.png" />
+<title>DRISHTI — NHAI DPR Scrutiny Workbench — {title}</title>
 <style>
   body {{ font-family: Segoe UI, Arial, sans-serif; margin: 20px; background: #f6f8fa; color: #1f2328; }}
   .header {{ background: #0d3b66; color: #fff; padding: 16px 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }}
@@ -384,9 +387,12 @@ pub fn render_html_workbench(summary: &ReportSummary, obs: &[ReviewObservation])
 </head>
 <body>
   <div class="header">
-    <div>
-      <h2 style="margin:0">NHAI DPR Scrutiny &amp; Validation Workbench</h2>
-      <div style="font-size:13px;margin-top:4px">Project: <strong>{title}</strong> | Offline Local Mode • Machine Findings Marked for Officer Review</div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="/logo.png" alt="DRISHTI" style="height:48px;width:auto" />
+      <div>
+        <h2 style="margin:0">DRISHTI — NHAI DPR Scrutiny &amp; Validation Workbench</h2>
+        <div style="font-size:13px;margin-top:4px">Project: <strong>{title}</strong> | Offline Local Mode • Machine Findings Marked for Officer Review</div>
+      </div>
     </div>
     <div>
       Officer: <input id="officerName" value="NHAI Appraisal Officer" style="padding:4px 8px;border-radius:4px;border:none;" />
@@ -523,12 +529,14 @@ impl LiveWorkbenchState {
 fn render_live_progress_html(title: &str) -> String {
     format!(
         r#"<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{title} — Live Audit</title>
+<html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/logo.png"><title>DRISHTI — {title}</title>
 <style>
 body{{font-family:Segoe UI,Arial,sans-serif;background:#0f172a;color:#e2e8f0;margin:0;padding:40px 20px}}
 .card{{max-width:780px;margin:0 auto;background:#1e293b;border:1px solid #334155;border-radius:12px;padding:28px;box-shadow:0 12px 30px rgba(0,0,0,.35)}}
-h1{{margin:0 0 6px;font-size:22px;color:#f8fafc}}
-.sub{{color:#94a3b8;font-size:14px;margin-bottom:20px}}
+.brand{{display:flex;align-items:center;gap:14px;margin-bottom:16px}}
+.brand img{{height:48px;width:auto}}
+h1{{margin:0 0 4px;font-size:22px;color:#f8fafc}}
+.sub{{color:#94a3b8;font-size:14px}}
 .bar-bg{{height:22px;background:#0f172a;border-radius:999px;overflow:hidden;border:1px solid #334155}}
 .bar-fill{{height:100%;width:5%;background:linear-gradient(90deg,#2563eb,#06b6d4);transition:width .35s ease}}
 .meta{{display:flex;justify-content:space-between;margin-top:10px;font-size:14px;font-weight:600}}
@@ -537,8 +545,7 @@ h1{{margin:0 0 6px;font-size:22px;color:#f8fafc}}
 .logs{{margin-top:18px;background:#020617;border:1px solid #1e293b;border-radius:8px;padding:14px;height:260px;overflow-y:auto;font-family:Consolas,monospace;font-size:12px;line-height:1.5;color:#94a3b8;white-space:pre-wrap}}
 </style></head><body>
 <div class="card">
-<h1>NHAI Hackathon 8.0 — Offline DPR Review &amp; Validation</h1>
-<div class="sub">{title} (100% Local AI &amp; Deterministic Rule Engine)</div>
+<div class="brand"><img src="/logo.png" alt="DRISHTI" /><div><h1>DRISHTI — Offline DPR Review &amp; Validation</h1><div class="sub">{title} (NHAI Hackathon 8.0 • 100% Local AI)</div></div></div>
 <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
 <div class="meta"><span class="stage" id="stage">Initializing...</span><span id="pct">0%</span></div>
 <div class="detail" id="detail">Starting local pipeline...</div>
@@ -608,6 +615,13 @@ pub fn serve_live_workbench(
                     .unwrap_or_else(|| progress_html.clone());
                 let mut resp = Response::from_string(body);
                 if let Ok(h) = Header::from_bytes(&b"Content-Type"[..], &b"text/html; charset=utf-8"[..]) {
+                    resp.add_header(h);
+                }
+                let _ = request.respond(resp);
+            }
+            (&Method::Get, "/logo.png") => {
+                let mut resp = Response::from_data(LOGO_DARK_PNG.to_vec());
+                if let Ok(h) = Header::from_bytes(&b"Content-Type"[..], &b"image/png"[..]) {
                     resp.add_header(h);
                 }
                 let _ = request.respond(resp);

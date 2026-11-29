@@ -12,7 +12,7 @@ $OutDir = "$AppDir\data"
 $ModelsDir = "$AppDir\models"
 
 Write-Host "===========================================================================" -ForegroundColor Cyan
-Write-Host "NHAI-DPR-REVIEWER : Offline DPR Review & Technical Validation Engine" -ForegroundColor White
+Write-Host "DRISHTI : Offline NHAI DPR Review & Technical Validation Engine" -ForegroundColor White
 Write-Host "NHAI Hackathon 8.0 | Zero-API Pure-Rust + Local ONNX & Qwen2.5 GGUF" -ForegroundColor Gray
 Write-Host "===========================================================================" -ForegroundColor Cyan
 Write-Host "[*] Target DPR  : $InputDir"
