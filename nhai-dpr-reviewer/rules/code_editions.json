@@ -1,0 +1,42 @@
+{
+  "catalog_version": "1.0.0",
+  "description": "Superseded IRC and MoRTH code editions flagged by CMP-COD-01.",
+  "superseded_editions": [
+    {
+      "pattern": "IRC:21",
+      "deprecated_code": "IRC:21-2000",
+      "superseded_by": "IRC:112-2020",
+      "note": "Working stress concrete bridge code replaced by Limit State code IRC:112."
+    },
+    {
+      "pattern": "IRC:18",
+      "deprecated_code": "IRC:18-2000",
+      "superseded_by": "IRC:112-2020",
+      "note": "Prestressed concrete bridge code merged into IRC:112."
+    },
+    {
+      "pattern": "IRC:37-2012",
+      "deprecated_code": "IRC:37-2012",
+      "superseded_by": "IRC:37-2018",
+      "note": "4th Revision flexible pavement guidelines."
+    },
+    {
+      "pattern": "IRC:SP:84-2014",
+      "deprecated_code": "IRC:SP:84-2014",
+      "superseded_by": "IRC:SP:84-2019",
+      "note": "4-laning Manual updated in 2019."
+    },
+    {
+      "pattern": "IRC:67-2012",
+      "deprecated_code": "IRC:67-2012",
+      "superseded_by": "IRC:67-2022",
+      "note": "Code of Practice for Road Signs revised in 2022."
+    },
+    {
+      "pattern": "MoRTH 4th",
+      "deprecated_code": "MoRTH 4th Revision",
+      "superseded_by": "MoRTH 5th Revision (2013)",
+      "note": "Legacy MoRTH specification revision."
+    }
+  ]
+}

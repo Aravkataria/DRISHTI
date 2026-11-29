@@ -1,0 +1,19 @@
+[package]
+name = "dpr-ingest"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dpr-core = { path = "../dpr-core" }
+dpr-kg = { path = "../dpr-kg" }
+serde.workspace = true
+anyhow.workspace = true
+sha2.workspace = true
+calamine.workspace = true
+lopdf.workspace = true
+walkdir.workspace = true
+regex.workspace = true
+uuid.workspace = true
+pdfium-render.workspace = true
+image.workspace = true

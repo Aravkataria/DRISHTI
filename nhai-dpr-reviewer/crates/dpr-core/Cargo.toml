@@ -1,0 +1,12 @@
+[package]
+name = "dpr-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+regex.workspace = true
+uuid.workspace = true
+chrono.workspace = true

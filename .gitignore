@@ -1,0 +1,24 @@
+# Rust build artifacts & large binaries
+nhai-dpr-reviewer/target/
+*.exe
+*.dll
+*.pdb
+*.lib
+
+# Large model weights & datasets (shipped via Releases / Kaggle, not Git)
+*.gguf
+*.onnx
+*.bak
+*.safetensors
+*.zip
+*.sqlite
+*.sqlite-*
+
+# Distribution & runtime output folders
+dist/
+sample_data/
+sample_outputs/
+tools/
+kaggle/backup/
+kaggle/run_output/
+NHAI DPR Reviewer.lnk

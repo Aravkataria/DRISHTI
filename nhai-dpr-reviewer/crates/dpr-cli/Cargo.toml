@@ -1,0 +1,25 @@
+[package]
+name = "dpr-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = []
+win7 = ["dep:thunk-rs"]
+cuda = ["dpr-rag-llm/cuda"]
+
+[dependencies]
+dpr-core = { path = "../dpr-core" }
+dpr-ingest = { path = "../dpr-ingest" }
+dpr-vision = { path = "../dpr-vision" }
+dpr-kg = { path = "../dpr-kg" }
+dpr-rules = { path = "../dpr-rules" }
+dpr-rag-llm = { path = "../dpr-rag-llm" }
+dpr-hitl = { path = "../dpr-hitl" }
+clap.workspace = true
+anyhow.workspace = true
+serde_json.workspace = true
+
+[build-dependencies]
+thunk-rs = { version = "0.3", default-features = false, features = ["win7"], optional = true }

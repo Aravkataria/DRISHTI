@@ -1,0 +1,104 @@
+{
+  "catalog_version": "1.0.0",
+  "description": "Parametric engineering thresholds derived from public IRC/MoRTH/NHAI highway appraisal norms.",
+  "rules": [
+    {
+      "rule_id": "IRC-GEO-001",
+      "parameter": "design_speed_kmh",
+      "governing_standards": ["IRC:SP:84-2019", "IRC:SP:87-2019", "IRC:SP:73-2018"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.2",
+      "thresholds": {
+        "plain_rolling": { "ruling_min": 100.0, "abs_min": 80.0 },
+        "mountainous_steep": { "ruling_min": 60.0, "abs_min": 40.0 }
+      },
+      "severity_below_abs_min": "Critical",
+      "severity_below_ruling_without_sch_d": "Major"
+    },
+    {
+      "rule_id": "IRC-GEO-002",
+      "parameter": "lane_width_m",
+      "governing_standards": ["IRC:SP:73-2018", "IRC:SP:84-2019", "IRC:SP:87-2019"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.5",
+      "thresholds": { "min_lane_width_m": 3.5, "two_lane_m": 7.0, "four_lane_cw_m": 7.0 },
+      "severity_violation": "Critical"
+    },
+    {
+      "rule_id": "IRC-GEO-003",
+      "parameter": "shoulder_width_m",
+      "governing_standards": ["IRC:SP:84-2019", "IRC:SP:73-2018"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.6",
+      "thresholds": { "paved_min_m": 1.5, "earthen_open_country_min_m": 2.0 },
+      "severity_violation": "Major"
+    },
+    {
+      "rule_id": "IRC-GEO-004",
+      "parameter": "median_width_m",
+      "governing_standards": ["IRC:SP:84-2019", "IRC:SP:87-2019"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.7",
+      "thresholds": { "desirable_min_m": 4.5, "constrained_with_rcc_barrier_min_m": 2.5 },
+      "severity_below_abs_min": "Critical",
+      "severity_below_desirable_without_sch_d": "Major"
+    },
+    {
+      "rule_id": "IRC-GEO-005",
+      "parameter": "horizontal_curve_radius_m",
+      "governing_standards": ["IRC:SP:84-2019", "IRC:73-2023"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.9",
+      "thresholds": {
+        "plain_rolling": { "desirable_min_m": 400.0, "abs_min_m": 250.0 },
+        "mountainous_steep": { "desirable_min_m": 150.0, "abs_min_m": 75.0 }
+      },
+      "severity_below_abs_min": "Critical",
+      "severity_below_desirable_without_sch_d": "Major"
+    },
+    {
+      "rule_id": "IRC-GEO-006",
+      "parameter": "superelevation_pct",
+      "governing_standards": ["IRC:SP:84-2019"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.9.4",
+      "thresholds": { "open_country_max_pct": 7.0, "urban_junction_max_pct": 5.0 },
+      "severity_violation": "Critical"
+    },
+    {
+      "rule_id": "IRC-STR-001",
+      "parameter": "vup_vertical_clearance_m",
+      "governing_standards": ["IRC:SP:84-2019", "IRC:SP:87-2019"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.10.2",
+      "thresholds": { "min_m": 5.5 },
+      "severity_violation": "Critical"
+    },
+    {
+      "rule_id": "IRC-STR-002",
+      "parameter": "lvup_svup_vertical_clearance_m",
+      "governing_standards": ["IRC:SP:84-2019", "NHAI Policy Circulars"],
+      "clause_ref": "IRC:SP:84-2019 Clause 2.10.3",
+      "thresholds": { "lvup_min_m": 4.0, "svup_cup_abs_min_m": 3.0 },
+      "severity_below_abs_min": "Critical",
+      "severity_below_lvup_min": "Major"
+    },
+    {
+      "rule_id": "IRC-STR-003",
+      "parameter": "bridge_freeboard_m",
+      "governing_standards": ["IRC:SP:84-2019", "IRC:6-2017", "IRC:78-2014"],
+      "clause_ref": "IRC:SP:84-2019 Clause 7.3",
+      "thresholds": { "min_freeboard_m": 0.6, "high_discharge_min_m": 1.5 },
+      "severity_violation": "Critical"
+    },
+    {
+      "rule_id": "IRC-PAV-001",
+      "parameter": "pavement_design_life_years",
+      "governing_standards": ["IRC:37-2018", "IRC:58-2015", "MoRTH 5th Rev"],
+      "clause_ref": "IRC:37-2018 Clause 4.2",
+      "thresholds": { "flexible_min_years": 15.0, "rigid_min_years": 20.0 },
+      "severity_violation": "Major"
+    },
+    {
+      "rule_id": "IRC-SAF-001",
+      "parameter": "embankment_barrier_height_m",
+      "governing_standards": ["IRC:SP:88-2019", "IRC:35-2015", "IRC:67-2022"],
+      "clause_ref": "IRC:SP:84-2019 Clause 9.7",
+      "thresholds": { "barrier_required_embankment_m": 3.0 },
+      "severity_violation": "Major"
+    }
+  ]
+}

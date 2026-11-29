@@ -1,0 +1,13 @@
+[package]
+name = "dpr-vision"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dpr-core = { path = "../dpr-core" }
+serde.workspace = true
+regex.workspace = true
+tract-onnx.workspace = true
+anyhow.workspace = true
+image.workspace = true

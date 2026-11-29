@@ -1,0 +1,12 @@
+[package]
+name = "dpr-kg"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dpr-core = { path = "../dpr-core" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+rusqlite.workspace = true

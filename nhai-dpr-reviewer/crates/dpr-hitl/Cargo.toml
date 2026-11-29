@@ -1,0 +1,15 @@
+[package]
+name = "dpr-hitl"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+dpr-core = { path = "../dpr-core" }
+dpr-kg = { path = "../dpr-kg" }
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+csv.workspace = true
+tiny_http.workspace = true
+rust_xlsxwriter.workspace = true
