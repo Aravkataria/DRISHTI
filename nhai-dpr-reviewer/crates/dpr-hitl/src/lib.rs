@@ -570,76 +570,55 @@ fn render_live_progress_html(title: &str) -> String {
 <html lang="en"><head><meta charset="utf-8"><link rel="icon" type="image/png" href="/logo.png"><title>DRISHTI — {title}</title>
 <style>
 *{{box-sizing:border-box}}
-body{{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;background:radial-gradient(circle at 50% 0%,#132a4e 0%,#090f1d 65%,#050914 100%);color:#e2e8f0;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}}
-.shell{{width:100%;max-width:860px;background:rgba(15,23,42,.88);border:1px solid rgba(148,163,184,.18);border-radius:16px;padding:28px 30px;box-shadow:0 24px 60px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}}
-.top{{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid rgba(148,163,184,.14)}}
-.brand{{display:flex;align-items:center;gap:14px}}
-.brand img{{height:50px;width:auto;filter:drop-shadow(0 2px 10px rgba(56,189,248,.25))}}
-h1{{margin:0;font-size:21px;font-weight:700;color:#f8fafc;letter-spacing:-.01em}}
-.sub{{color:#94a3b8;font-size:13px;margin-top:3px}}
-.pill{{display:inline-flex;align-items:center;gap:7px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#34d399;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600}}
-.dot{{width:8px;height:8px;border-radius:50%;background:#34d399;animation:pulse 1.5s infinite}}
-@keyframes pulse{{0%,100%{{opacity:1;transform:scale(1)}}50%{{opacity:.45;transform:scale(.82)}}}}
-.steps{{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0 18px}}
-@media(max-width:720px){{.steps{{grid-template-columns:repeat(3,1fr)}}}}
-.step{{background:rgba(30,41,59,.65);border:1px solid rgba(148,163,184,.14);border-radius:10px;padding:10px 8px;text-align:center;font-size:11px;font-weight:600;color:#64748b;transition:all .25s ease}}
-.step .num{{display:block;font-size:10px;margin-bottom:3px;opacity:.8}}
-.step.done{{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.35);color:#6ee7b7}}
-.step.active{{background:rgba(37,99,235,.18);border-color:rgba(56,189,248,.55);color:#f8fafc;box-shadow:0 0 18px rgba(56,189,248,.18)}}
+body{{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;margin:0;padding:24px;background:#f1f5f9;color:#0f172a;line-height:1.45}}
+.wrap{{max-width:1460px;margin:0 auto}}
+.header{{background:linear-gradient(135deg,#0b1f3a 0%,#0f3564 58%,#155e75 100%);color:#fff;padding:20px 24px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;box-shadow:0 10px 25px rgba(11,31,58,.18)}}
+.header-sub{{font-size:13px;color:#cbd5e1;margin-top:4px}}
+.pill-badge{{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:2px 8px;border-radius:999px;font-size:11px;margin-left:6px;color:#e0f2fe}}
+.card{{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;margin-top:18px;box-shadow:0 1px 3px rgba(15,23,42,.06)}}
+.steps{{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:20px}}
+@media(max-width:760px){{.steps{{grid-template-columns:repeat(3,1fr)}}}}
+.step{{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:10px 8px;text-align:center;font-size:12px;font-weight:600;color:#64748b;transition:all .2s ease}}
+.step .num{{display:block;font-size:10px;margin-bottom:2px;opacity:.75}}
+.step.done{{background:#dcfce7;border-color:#86efac;color:#166534}}
+.step.active{{background:#eff6ff;border-color:#2563eb;color:#0f3564;box-shadow:0 2px 8px rgba(37,99,235,.12)}}
 .progress-head{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}}
-.stage-txt{{font-size:15px;font-weight:700;color:#38bdf8}}
-.pct-txt{{font-size:22px;font-weight:800;color:#f8fafc;font-variant-numeric:tabular-nums}}
-.bar-bg{{height:14px;background:#020617;border-radius:999px;overflow:hidden;border:1px solid rgba(148,163,184,.2);position:relative}}
-.bar-fill{{height:100%;width:5%;background:linear-gradient(90deg,#2563eb,#06b6d4,#38bdf8);border-radius:999px;transition:width .4s cubic-bezier(.4,0,.2,1);box-shadow:0 0 14px rgba(56,189,248,.45)}}
-.detail{{margin-top:10px;font-size:13px;color:#cbd5e1;min-height:20px}}
-.stats{{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 14px}}
-.stat{{background:rgba(2,6,23,.55);border:1px solid rgba(148,163,184,.12);border-radius:10px;padding:10px 14px}}
-.stat-k{{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.04em;font-weight:600}}
-.stat-v{{font-size:16px;font-weight:700;color:#f1f5f9;margin-top:2px;font-variant-numeric:tabular-nums}}
-.log-head{{font-size:11px;font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}}
-.logs{{background:#020617;border:1px solid rgba(148,163,184,.14);border-radius:10px;padding:12px 14px;height:210px;overflow-y:auto;font-family:Consolas,monospace;font-size:12px;line-height:1.55;color:#94a3b8;white-space:pre-wrap}}
+.stage-txt{{font-size:15px;font-weight:700;color:#0f3564}}
+.pct-txt{{font-size:20px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums}}
+.bar-bg{{height:14px;background:#e2e8f0;border-radius:999px;overflow:hidden}}
+.bar-fill{{height:100%;width:5%;background:linear-gradient(90deg,#0f3564,#0284c7);border-radius:999px;transition:width .35s ease}}
+.detail{{margin-top:10px;font-size:13px;color:#475569;min-height:20px}}
+.logs{{margin-top:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:14px;height:250px;overflow-y:auto;font-family:Consolas,monospace;font-size:12px;line-height:1.55;color:#334155;white-space:pre-wrap}}
 </style></head><body>
-<div class="shell">
-  <div class="top">
-    <div class="brand">
-      <img src="/logo.png" alt="DRISHTI" />
+<div class="wrap">
+  <div class="header">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="/logo.png" alt="DRISHTI" style="height:52px;width:auto" />
       <div>
-        <h1>DRISHTI — Offline DPR Review &amp; Validation</h1>
-        <div class="sub">{title} • NHAI Hackathon 8.0</div>
+        <h2 style="margin:0;font-size:21px;letter-spacing:-.01em">DRISHTI — NHAI DPR Scrutiny &amp; Validation Workbench</h2>
+        <div class="header-sub">Project: <strong style="color:#fff">{title}</strong> <span class="pill-badge">100% Offline • Zero-API • Citation-Verified</span></div>
       </div>
     </div>
-    <div class="pill"><span class="dot"></span>100% Local AI • Zero-API</div>
   </div>
-  <div class="steps" id="steps">
-    <div class="step active" data-min="0"><span class="num">STEP 1</span>Models</div>
-    <div class="step" data-min="15"><span class="num">STEP 2</span>Ingestion</div>
-    <div class="step" data-min="60"><span class="num">STEP 3</span>Vision OCR</div>
-    <div class="step" data-min="70"><span class="num">STEP 4</span>Rules</div>
-    <div class="step" data-min="80"><span class="num">STEP 5</span>Local AI</div>
-    <div class="step" data-min="95"><span class="num">STEP 6</span>Export</div>
+  <div class="card">
+    <div class="steps" id="steps">
+      <div class="step active" data-min="0"><span class="num">STEP 1</span>Models</div>
+      <div class="step" data-min="15"><span class="num">STEP 2</span>Ingestion</div>
+      <div class="step" data-min="60"><span class="num">STEP 3</span>Vision OCR</div>
+      <div class="step" data-min="70"><span class="num">STEP 4</span>Rules</div>
+      <div class="step" data-min="80"><span class="num">STEP 5</span>Local AI</div>
+      <div class="step" data-min="95"><span class="num">STEP 6</span>Export</div>
+    </div>
+    <div class="progress-head">
+      <span class="stage-txt" id="stage">Initializing...</span>
+      <span class="pct-txt" id="pct">0%</span>
+    </div>
+    <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
+    <div class="detail" id="detail">Starting local verification pipeline...</div>
+    <div class="logs" id="logs">Waiting for pipeline events...</div>
   </div>
-  <div class="progress-head">
-    <span class="stage-txt" id="stage">Initializing...</span>
-    <span class="pct-txt" id="pct">0%</span>
-  </div>
-  <div class="bar-bg"><div class="bar-fill" id="bar"></div></div>
-  <div class="detail" id="detail">Starting local verification pipeline...</div>
-  <div class="stats">
-    <div class="stat"><div class="stat-k">Elapsed Time</div><div class="stat-v" id="elapsed">00:00</div></div>
-    <div class="stat"><div class="stat-k">Current Phase</div><div class="stat-v" id="phaseStat">Models</div></div>
-    <div class="stat"><div class="stat-k">Runtime Mode</div><div class="stat-v">Pure-Rust + ONNX/GGUF</div></div>
-  </div>
-  <div class="log-head">Live Pipeline Telemetry</div>
-  <div class="logs" id="logs">Waiting for pipeline events...</div>
 </div>
 <script>
-var t0 = Date.now();
-setInterval(function(){{
-  var s = Math.floor((Date.now() - t0) / 1000);
-  var m = String(Math.floor(s / 60)).padStart(2, '0');
-  var r = String(s % 60).padStart(2, '0');
-  document.getElementById('elapsed').textContent = m + ':' + r;
-}}, 1000);
 function updateSteps(pct){{
   var els = document.querySelectorAll('#steps .step');
   var activeIdx = 0;
@@ -661,7 +640,6 @@ function poll(){{
         document.getElementById('bar').style.width = Math.max(4, d.percent) + '%';
         document.getElementById('pct').textContent = d.percent + '%';
         document.getElementById('stage').textContent = d.stage;
-        document.getElementById('phaseStat').textContent = d.stage;
         document.getElementById('detail').textContent = d.error ? ('Error: ' + d.error) : d.detail;
         updateSteps(d.percent);
         var lg = document.getElementById('logs');
