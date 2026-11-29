@@ -350,70 +350,93 @@ pub fn render_html_workbench(summary: &ReportSummary, obs: &[ReviewObservation])
 <link rel="icon" type="image/png" href="/logo.png" />
 <title>DRISHTI — NHAI DPR Scrutiny Workbench — {title}</title>
 <style>
-  body {{ font-family: Segoe UI, Arial, sans-serif; margin: 20px; background: #f6f8fa; color: #1f2328; }}
-  .header {{ background: #0d3b66; color: #fff; padding: 16px 20px; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; }}
-  .cards {{ display: flex; gap: 12px; margin: 14px 0; flex-wrap: wrap; }}
-  .card {{ background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 10px 16px; min-width: 120px; }}
-  .card b {{ font-size: 22px; display: block; }}
-  .strip-box {{ background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 12px 16px; margin-bottom: 14px; }}
-  .strip-head {{ font-size: 13px; margin-bottom: 10px; }}
-  .strip-track {{ position: relative; height: 28px; background: #f0f3f6; border-radius: 4px; }}
-  .strip-line {{ position: absolute; top: 13px; left: 2%; right: 2%; height: 2px; background: #8c959f; }}
-  .pin {{ position: absolute; top: 6px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transform: translateX(-50%); padding: 0; }}
-  .pin-Critical {{ background: #cf222e; }}
+  * {{ box-sizing: border-box; }}
+  body {{ font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; line-height: 1.45; }}
+  .wrap {{ max-width: 1460px; margin: 0 auto; }}
+  .header {{ background: linear-gradient(135deg, #0b1f3a 0%, #0f3564 58%, #155e75 100%); color: #fff; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(11,31,58,.18); }}
+  .header-sub {{ font-size: 13px; color: #cbd5e1; margin-top: 4px; }}
+  .pill-badge {{ display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-left: 6px; color: #e0f2fe; }}
+  .officer-box {{ background: rgba(255,255,255,.12); padding: 8px 12px; border-radius: 8px; font-size: 13px; border: 1px solid rgba(255,255,255,.18); }}
+  .officer-box input {{ padding: 5px 10px; border-radius: 6px; border: none; margin-left: 6px; font-size: 13px; outline: none; }}
+  .cards {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 18px 0; }}
+  .card {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.06); transition: transform .15s ease, box-shadow .15s ease; }}
+  .card:hover {{ transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,.08); }}
+  .card-lbl {{ font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }}
+  .card b {{ font-size: 26px; display: block; margin-top: 4px; color: #0f172a; }}
+  .strip-box {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }}
+  .strip-head {{ font-size: 13px; color: #334155; margin-bottom: 12px; }}
+  .strip-track {{ position: relative; height: 32px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px; }}
+  .strip-line {{ position: absolute; top: 15px; left: 2%; right: 2%; height: 2px; background: #94a3b8; }}
+  .pin {{ position: absolute; top: 8px; width: 15px; height: 15px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transform: translateX(-50%); padding: 0; box-shadow: 0 1px 4px rgba(0,0,0,.3); transition: transform .15s ease; }}
+  .pin:hover {{ transform: translateX(-50%) scale(1.3); }}
+  .pin-Critical {{ background: #dc2626; }}
   .pin-Major {{ background: #d97706; }}
-  .pin-Minor {{ background: #0969da; }}
-  .pin-Advisory {{ background: #57606a; }}
-  .filters {{ margin-bottom: 10px; }}
-  .filters button {{ padding: 6px 12px; margin-right: 6px; border: 1px solid #d0d7de; background: #fff; cursor: pointer; border-radius: 4px; }}
-  table {{ width: 100%; border-collapse: collapse; background: #fff; font-size: 13px; }}
-  th, td {{ border: 1px solid #d0d7de; padding: 8px 10px; text-align: left; vertical-align: top; }}
-  th {{ background: #eaeef2; }}
-  .badge {{ padding: 2px 8px; border-radius: 12px; font-weight: bold; font-size: 11px; color: #fff; display: inline-block; }}
-  .sev-Critical {{ background: #cf222e; }}
+  .pin-Minor {{ background: #2563eb; }}
+  .pin-Advisory {{ background: #64748b; }}
+  .toolbar {{ display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; background: #fff; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,.05); }}
+  .filters {{ display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: #475569; }}
+  .filters button {{ padding: 6px 13px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; border-radius: 999px; font-size: 12px; font-weight: 600; transition: all .15s ease; }}
+  .filters button:hover {{ background: #e2e8f0; }}
+  .filters button.active {{ background: #0f3564; color: #fff; border-color: #0f3564; }}
+  .search-input {{ padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; width: 290px; max-width: 100%; outline: none; background: #f8fafc; }}
+  .search-input:focus {{ border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }}
+  .table-wrap {{ background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto; box-shadow: 0 2px 8px rgba(15,23,42,.06); }}
+  table {{ width: 100%; border-collapse: collapse; font-size: 13px; }}
+  th, td {{ border-bottom: 1px solid #e2e8f0; padding: 11px 12px; text-align: left; vertical-align: top; }}
+  th {{ background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; position: sticky; top: 0; }}
+  tbody tr:hover {{ background: #f8fafc; }}
+  .badge {{ padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #fff; display: inline-block; letter-spacing: .02em; }}
+  .sev-Critical {{ background: #dc2626; }}
   .sev-Major {{ background: #d97706; }}
-  .sev-Minor {{ background: #0969da; }}
-  .sev-Advisory {{ background: #57606a; }}
-  .ai-tag {{ display: inline-block; margin-top: 4px; font-size: 11px; background: #ddf4ff; color: #0969da; padding: 1px 6px; border-radius: 4px; }}
-  .muted {{ color: #57606a; font-size: 12px; margin-top: 3px; }}
-  code {{ background: #f6f8fa; padding: 1px 4px; border-radius: 3px; }}
-  .hitl-col button {{ display: block; width: 100%; margin-bottom: 4px; padding: 4px 6px; font-size: 11px; border-radius: 4px; border: 1px solid #d0d7de; cursor: pointer; }}
-  .btn-ok {{ background: #dafbe1; color: #116329; }}
-  .btn-warn {{ background: #fff8c5; color: #7d4e00; }}
-  .btn-muted {{ background: #f6f8fa; color: #57606a; }}
-  .crop-thumb {{ max-width: 180px; margin-top: 4px; border: 1px solid #d0d7de; }}
-  tr.flash {{ outline: 3px solid #0969da; background: #eef6ff; }}
+  .sev-Minor {{ background: #2563eb; }}
+  .sev-Advisory {{ background: #64748b; }}
+  .ai-tag {{ display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; }}
+  .muted {{ color: #64748b; font-size: 12px; margin-top: 4px; }}
+  code {{ background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }}
+  .hitl-col {{ min-width: 110px; }}
+  .hitl-col button {{ display: block; width: 100%; margin-bottom: 5px; padding: 5px 8px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid transparent; cursor: pointer; transition: filter .15s ease; }}
+  .hitl-col button:hover {{ filter: brightness(.95); }}
+  .btn-ok {{ background: #dcfce7; color: #166534; border-color: #bbf7d0 !important; }}
+  .btn-warn {{ background: #fef3c7; color: #92400e; border-color: #fde68a !important; }}
+  .btn-muted {{ background: #f1f5f9; color: #475569; border-color: #cbd5e1 !important; }}
+  .crop-thumb {{ max-width: 180px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: zoom-in; }}
+  tr.flash {{ outline: 2px solid #2563eb; background: #eff6ff !important; }}
 </style>
 </head>
 <body>
+<div class="wrap">
   <div class="header">
     <div style="display:flex;align-items:center;gap:14px">
-      <img src="/logo.png" alt="DRISHTI" style="height:48px;width:auto" />
+      <img src="/logo.png" alt="DRISHTI" style="height:52px;width:auto" />
       <div>
-        <h2 style="margin:0">DRISHTI — NHAI DPR Scrutiny &amp; Validation Workbench</h2>
-        <div style="font-size:13px;margin-top:4px">Project: <strong>{title}</strong> | Offline Local Mode • Machine Findings Marked for Officer Review</div>
+        <h2 style="margin:0;font-size:21px;letter-spacing:-.01em">DRISHTI — NHAI DPR Scrutiny &amp; Validation Workbench</h2>
+        <div class="header-sub">Project: <strong style="color:#fff">{title}</strong> <span class="pill-badge">100% Offline • Zero-API • Citation-Verified</span></div>
       </div>
     </div>
-    <div>
-      Officer: <input id="officerName" value="NHAI Appraisal Officer" style="padding:4px 8px;border-radius:4px;border:none;" />
+    <div class="officer-box">
+      Officer: <input id="officerName" value="NHAI Appraisal Officer" />
     </div>
   </div>
   <div class="cards">
-    <div class="card">Total<b>{tot}</b></div>
-    <div class="card" style="border-left:4px solid #cf222e">Critical<b>{crit}</b></div>
-    <div class="card" style="border-left:4px solid #d97706">Major<b>{maj}</b></div>
-    <div class="card" style="border-left:4px solid #0969da">Minor<b>{min}</b></div>
-    <div class="card" style="border-left:4px solid #57606a">Advisory<b>{adv}</b></div>
+    <div class="card"><span class="card-lbl">Total Findings</span><b>{tot}</b></div>
+    <div class="card" style="border-top:4px solid #dc2626"><span class="card-lbl">Critical</span><b style="color:#dc2626">{crit}</b></div>
+    <div class="card" style="border-top:4px solid #d97706"><span class="card-lbl">Major</span><b style="color:#d97706">{maj}</b></div>
+    <div class="card" style="border-top:4px solid #2563eb"><span class="card-lbl">Minor</span><b style="color:#2563eb">{min}</b></div>
+    <div class="card" style="border-top:4px solid #64748b"><span class="card-lbl">Advisory</span><b style="color:#64748b">{adv}</b></div>
   </div>
   {strip_section}
-  <div class="filters">
-    Filter Severity:
-    <button onclick="filterSev('ALL')">All</button>
-    <button onclick="filterSev('Critical')">Critical</button>
-    <button onclick="filterSev('Major')">Major</button>
-    <button onclick="filterSev('Minor')">Minor</button>
-    <button onclick="filterSev('Advisory')">Advisory</button>
+  <div class="toolbar">
+    <div class="filters" id="sevFilters">
+      <span>Filter:</span>
+      <button class="active" onclick="filterSev('ALL', this)">All ({tot})</button>
+      <button onclick="filterSev('Critical', this)">Critical ({crit})</button>
+      <button onclick="filterSev('Major', this)">Major ({maj})</button>
+      <button onclick="filterSev('Minor', this)">Minor ({min})</button>
+      <button onclick="filterSev('Advisory', this)">Advisory ({adv})</button>
+    </div>
+    <input id="searchBox" class="search-input" type="text" placeholder="Search chainage, clause, finding..." oninput="applyFilters()" />
   </div>
+  <div class="table-wrap">
   <table>
     <thead>
       <tr><th>Severity</th><th>Observation</th><th>Extracted</th><th>Expected / Rule</th><th>Code Clause</th><th>Source Evidence</th><th>Suggested Action</th><th>Officer Review</th></tr>
@@ -422,15 +445,30 @@ pub fn render_html_workbench(summary: &ReportSummary, obs: &[ReviewObservation])
       {rows_html}
     </tbody>
   </table>
+  </div>
+</div>
 <script>
-function filterSev(s) {{
+var activeSev = 'ALL';
+function filterSev(s, btn) {{
+  activeSev = s;
+  if (btn) {{
+    var btns = document.querySelectorAll('#sevFilters button');
+    for (var i = 0; i < btns.length; i++) btns[i].className = '';
+    btn.className = 'active';
+  }}
+  applyFilters();
+}}
+function applyFilters() {{
+  var q = (document.getElementById('searchBox') ? document.getElementById('searchBox').value : '').toLowerCase();
   var rows = document.querySelectorAll('#obsBody tr');
   for (var i = 0; i < rows.length; i++) {{
-    rows[i].style.display = (s === 'ALL' || rows[i].getAttribute('data-sev') === s) ? '' : 'none';
+    var sevOk = (activeSev === 'ALL' || rows[i].getAttribute('data-sev') === activeSev);
+    var txtOk = (!q || rows[i].textContent.toLowerCase().indexOf(q) !== -1);
+    rows[i].style.display = (sevOk && txtOk) ? '' : 'none';
   }}
 }}
 function focusObs(id) {{
-  filterSev('ALL');
+  filterSev('ALL', document.querySelector('#sevFilters button'));
   var el = document.getElementById('row-' + id);
   if (el) {{
     el.scrollIntoView({{behavior: 'smooth', block: 'center'}});
