@@ -1,7 +1,9 @@
-<p align="center">
-  <img src="assets/logo-light.png#gh-light-mode-only" alt="NHAI DPR Reviewer Logo" width="160">
-  <img src="assets/logo-dark.png#gh-dark-mode-only" alt="NHAI DPR Reviewer Logo" width="160">
-</p>
+<div align="center">
+
+![NHAI DPR Reviewer Logo](assets/logo-light.png#gh-light-mode-only)
+![NHAI DPR Reviewer Logo](assets/logo-dark.png#gh-dark-mode-only)
+
+</div>
 
 # NHAI Hackathon 8.0 — AI-Enabled DPR Review & Validation System
 
