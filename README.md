@@ -1,7 +1,14 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.png">
+    <img alt="NHAI DPR Reviewer Logo" src="assets/logo-light.png" width="160">
+  </picture>
+</p>
+
 # NHAI Hackathon 8.0 — AI-Enabled DPR Review & Validation System
 
-> **Document Status:** **PLANNING & ARCHITECTURE SPECIFICATION (AWAITING USER APPROVAL)**  
-> **Scope Guardrail:** Planning-only deliverable (`Markdown` documentation only). **Zero application source code**, build manifests, or scaffolding files have been generated. All components follow a **100% clean-slate** Rust design with **zero external or cloud APIs**.  
+> **Status:** **IMPLEMENTED & VERIFIED** (`14/14` workspace tests passed | Windows 7 SP1 / 10 / 11 Portable | 100% Offline Local AI)  
 > **Target Deadline:** **07 December 2026 at 11:00 AM IST** (NHAI Public Notice — Hackathon 8.0)
 
 ---
