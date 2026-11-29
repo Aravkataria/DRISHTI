@@ -717,7 +717,8 @@ pub fn serve_bound_workbench(
     let progress_html = render_live_progress_html(project_title);
     for mut request in server.incoming_requests() {
         let url = request.url().to_string();
-        match (request.method(), url.as_str()) {
+        let path = url.split('?').next().unwrap_or(url.as_str());
+        match (request.method(), path) {
             (&Method::Get, "/") => {
                 let body = state
                     .lock()
