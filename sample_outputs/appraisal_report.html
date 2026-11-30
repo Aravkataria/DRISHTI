@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="icon" type="image/png" href="/logo.png" />
+<title>DRISHTI — NHAI DPR Scrutiny Workbench — NHAI DPR Appraisal</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #f1f5f9; color: #0f172a; line-height: 1.45; }
+  .wrap { max-width: 1460px; margin: 0 auto; }
+  .header { background: linear-gradient(135deg, #0b1f3a 0%, #0f3564 58%, #155e75 100%); color: #fff; padding: 20px 24px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; box-shadow: 0 10px 25px rgba(11,31,58,.18); }
+  .header-sub { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+  .pill-badge { display: inline-block; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.22); padding: 2px 8px; border-radius: 999px; font-size: 11px; margin-left: 6px; color: #e0f2fe; }
+  .officer-box { background: rgba(255,255,255,.12); padding: 8px 12px; border-radius: 8px; font-size: 13px; border: 1px solid rgba(255,255,255,.18); }
+  .officer-box input { padding: 5px 10px; border-radius: 6px; border: none; margin-left: 6px; font-size: 13px; outline: none; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 18px 0; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 18px; box-shadow: 0 1px 3px rgba(15,23,42,.06); transition: transform .15s ease, box-shadow .15s ease; }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15,23,42,.08); }
+  .card-lbl { font-size: 12px; font-weight: 600; color: #64748b; text-transform: uppercase; letter-spacing: .04em; }
+  .card b { font-size: 26px; display: block; margin-top: 4px; color: #0f172a; }
+  .strip-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(15,23,42,.06); }
+  .strip-head { font-size: 13px; color: #334155; margin-bottom: 12px; }
+  .strip-track { position: relative; height: 32px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 999px; }
+  .strip-line { position: absolute; top: 15px; left: 2%; right: 2%; height: 2px; background: #94a3b8; }
+  .pin { position: absolute; top: 8px; width: 15px; height: 15px; border-radius: 50%; border: 2px solid #fff; cursor: pointer; transform: translateX(-50%); padding: 0; box-shadow: 0 1px 4px rgba(0,0,0,.3); transition: transform .15s ease; }
+  .pin:hover { transform: translateX(-50%) scale(1.3); }
+  .pin-Critical { background: #dc2626; }
+  .pin-Major { background: #d97706; }
+  .pin-Minor { background: #2563eb; }
+  .pin-Advisory { background: #64748b; }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; background: #fff; padding: 12px 16px; border-radius: 10px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(15,23,42,.05); }
+  .filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; font-weight: 600; color: #475569; }
+  .filters button { padding: 6px 13px; border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; cursor: pointer; border-radius: 999px; font-size: 12px; font-weight: 600; transition: all .15s ease; }
+  .filters button:hover { background: #e2e8f0; }
+  .filters button.active { background: #0f3564; color: #fff; border-color: #0f3564; }
+  .search-input { padding: 7px 14px; border: 1px solid #cbd5e1; border-radius: 999px; font-size: 13px; width: 290px; max-width: 100%; outline: none; background: #f8fafc; }
+  .search-input:focus { border-color: #2563eb; background: #fff; box-shadow: 0 0 0 3px rgba(37,99,235,.12); }
+  .table-wrap { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow-x: auto; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { border-bottom: 1px solid #e2e8f0; padding: 11px 12px; text-align: left; vertical-align: top; }
+  th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; position: sticky; top: 0; }
+  tbody tr:hover { background: #f8fafc; }
+  .badge { padding: 3px 10px; border-radius: 999px; font-weight: 700; font-size: 11px; color: #fff; display: inline-block; letter-spacing: .02em; }
+  .sev-Critical { background: #dc2626; }
+  .sev-Major { background: #d97706; }
+  .sev-Minor { background: #2563eb; }
+  .sev-Advisory { background: #64748b; }
+  .ai-tag { display: inline-block; margin-top: 5px; font-size: 11px; font-weight: 600; background: #e0f2fe; color: #0369a1; padding: 2px 8px; border-radius: 999px; }
+  .muted { color: #64748b; font-size: 12px; margin-top: 4px; }
+  code { background: #f1f5f9; color: #0f172a; padding: 2px 6px; border-radius: 4px; font-family: Consolas, monospace; font-size: 12px; }
+  .hitl-col { min-width: 110px; }
+  .hitl-col button { display: block; width: 100%; margin-bottom: 5px; padding: 5px 8px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid transparent; cursor: pointer; transition: filter .15s ease; }
+  .hitl-col button:hover { filter: brightness(.95); }
+  .btn-ok { background: #dcfce7; color: #166534; border-color: #bbf7d0 !important; }
+  .btn-warn { background: #fef3c7; color: #92400e; border-color: #fde68a !important; }
+  .btn-muted { background: #f1f5f9; color: #475569; border-color: #cbd5e1 !important; }
+  .crop-thumb { max-width: 180px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 6px; cursor: zoom-in; }
+  tr.flash { outline: 2px solid #2563eb; background: #eff6ff !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <div style="display:flex;align-items:center;gap:14px">
+      <img src="/logo.png" alt="DRISHTI" style="height:52px;width:auto" />
+      <div>
+        <h2 style="margin:0;font-size:21px;letter-spacing:-.01em">DRISHTI — NHAI DPR Scrutiny &amp; Validation Workbench</h2>
+        <div class="header-sub">Project: <strong style="color:#fff">NHAI DPR Appraisal</strong> <span class="pill-badge">100% Offline • Zero-API • Citation-Verified</span></div>
+      </div>
+    </div>
+    <div class="officer-box">
+      Officer: <input id="officerName" value="NHAI Appraisal Officer" />
+    </div>
+  </div>
+  <div class="cards">
+    <div class="card"><span class="card-lbl">Total Findings</span><b>65</b></div>
+    <div class="card" style="border-top:4px solid #dc2626"><span class="card-lbl">Critical</span><b style="color:#dc2626">4</b></div>
+    <div class="card" style="border-top:4px solid #d97706"><span class="card-lbl">Major</span><b style="color:#d97706">60</b></div>
+    <div class="card" style="border-top:4px solid #2563eb"><span class="card-lbl">Minor</span><b style="color:#2563eb">1</b></div>
+    <div class="card" style="border-top:4px solid #64748b"><span class="card-lbl">Advisory</span><b style="color:#64748b">0</b></div>
+  </div>
+  <div class='strip-box'>
+               <div class='strip-head'><strong>Linear Chainage Strip Map</strong> (Km 137.958 to Km 150.843) — Click pin to jump to observation</div>
+               <div class='strip-track'>
+                 <div class='strip-line'></div>
+                 <button class='pin pin-Major' style='left:2.00%' title='Km 137.958 — Sub-Desirable Curve Radius (360.0 m &lt; 400 m) Outside Schedule D' onclick="focusObs('a6ee9845-d889-4bfa-97c7-e93ce4bea396')"></button>
+<button class='pin pin-Critical' style='left:7.45%' title='Km 138.690 — Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum' onclick="focusObs('c7e1de16-b1dc-46c2-a2f0-a85bf50b395f')"></button>
+<button class='pin pin-Critical' style='left:15.81%' title='Km 139.812 — Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum' onclick="focusObs('8f314892-a899-415f-bc5f-4da6bbbd05ff')"></button>
+<button class='pin pin-Critical' style='left:17.88%' title='Km 140.090 — Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum' onclick="focusObs('de1976c1-8b95-4c04-a207-4a7cb6eb1633')"></button>
+<button class='pin pin-Critical' style='left:45.41%' title='Km 143.785 — Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum' onclick="focusObs('3dbc6341-42fd-47fa-9878-6dc657b0a4c0')"></button>
+<button class='pin pin-Major' style='left:98.00%' title='Km 150.843 — Sub-Desirable Curve Radius (360.0 m &lt; 400 m) Outside Schedule D' onclick="focusObs('8e5b162b-0835-42e6-bfbd-ccb1b38d48a2')"></button>
+<button class='pin pin-Major' style='left:93.58%' title='Km 150.250 — Mixed Existing Chainage in Schedule B Design Table: MinorBridge #19 (Existing Ch 150+250)' onclick="focusObs('b4d184b5-f354-4d86-b219-fec678b778d1')"></button>
+               </div>
+             </div>
+  <div class="toolbar">
+    <div class="filters" id="sevFilters">
+      <span>Filter:</span>
+      <button class="active" onclick="filterSev('ALL', this)">All (65)</button>
+      <button onclick="filterSev('Critical', this)">Critical (4)</button>
+      <button onclick="filterSev('Major', this)">Major (60)</button>
+      <button onclick="filterSev('Minor', this)">Minor (1)</button>
+      <button onclick="filterSev('Advisory', this)">Advisory (0)</button>
+    </div>
+    <input id="searchBox" class="search-input" type="text" placeholder="Search chainage, clause, finding..." oninput="applyFilters()" />
+  </div>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Severity</th><th>Observation</th><th>Extracted</th><th>Expected / Rule</th><th>Code Clause</th><th>Source Evidence</th><th>Suggested Action</th><th>Officer Review</th></tr>
+    </thead>
+    <tbody id="obsBody">
+      <tr id='row-b2376b29-55f9-430c-878d-b0f73ee50ef7' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Missing DPR Document Role: Structure General Arrangement Drawings (GADs)</strong>
+                    <div class='muted'>No ingested document matched role `DrawingGad` (Structure General Arrangement Drawings (GADs)) in the submitted DPR bundle.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-b2376b29-55f9-430c-878d-b0f73ee50ef7'>Pending</span></span>
+                  </td>
+                  <td>Missing</td>
+                  <td>Structure General Arrangement Drawings (GADs) present</td>
+                  <td>NHAI DPR Checklist / Schedule Completeness</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether Structure General Arrangement Drawings (GADs) was omitted or bundled inside another volume and request submission if missing.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('b2376b29-55f9-430c-878d-b0f73ee50ef7','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('b2376b29-55f9-430c-878d-b0f73ee50ef7','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('b2376b29-55f9-430c-878d-b0f73ee50ef7','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-30f370ab-c013-4337-8728-10967bddfaa2' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Missing DPR Document Role: ESIA / Forest &amp; Wildlife Clearance Volume</strong>
+                    <div class='muted'>No ingested document matched role `EsiaClearance` (ESIA / Forest &amp; Wildlife Clearance Volume) in the submitted DPR bundle.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-30f370ab-c013-4337-8728-10967bddfaa2'>Pending</span></span>
+                  </td>
+                  <td>Missing</td>
+                  <td>ESIA / Forest &amp; Wildlife Clearance Volume present</td>
+                  <td>NHAI DPR Checklist / Schedule Completeness</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether ESIA / Forest &amp; Wildlife Clearance Volume was omitted or bundled inside another volume and request submission if missing.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('30f370ab-c013-4337-8728-10967bddfaa2','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('30f370ab-c013-4337-8728-10967bddfaa2','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('30f370ab-c013-4337-8728-10967bddfaa2','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-1b3076ef-d574-406c-b10e-e996bcedcfa7' data-sev='Minor' data-status='Pending'>
+                  <td><span class='badge sev-Minor'>Minor</span></td>
+                  <td>
+                    <strong>Schedule D Design Speed Deviation Total Length Arithmetic Mismatch</strong>
+                    <div class='muted'>Sum of 14 deviation stretches in `Schedule D (NH-753B).pdf` equals 24756.0 m, whereas declared Total Length states 24760.0 m.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-1b3076ef-d574-406c-b10e-e996bcedcfa7'>Pending</span></span>
+                  </td>
+                  <td>24760.0 m (declared)</td>
+                  <td>24756.0 m (computed sum of intervals)</td>
+                  <td>Schedule-D Annexure-II</td>
+                  <td><div><strong>Schedule D (NH-753B).pdf</strong> (p.11): <code>Total Length (m) 24760</code></div></td>
+                  <td>Correct the Total Length figure in Schedule-D Annexure-II.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('1b3076ef-d574-406c-b10e-e996bcedcfa7','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('1b3076ef-d574-406c-b10e-e996bcedcfa7','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('1b3076ef-d574-406c-b10e-e996bcedcfa7','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-a6ee9845-d889-4bfa-97c7-e93ce4bea396' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Sub-Desirable Curve Radius (360.0 m &lt; 400 m) Outside Schedule D</strong>
+                    <div class='muted'>`Curve Reports NH-753B.xlsx` reports `Curve Sr 131 | Ch 137+958.50m | R=360.000m` below 400 m desirable radius and chainage is not covered in Schedule-D Annexure-II speed deviations.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-a6ee9845-d889-4bfa-97c7-e93ce4bea396'>Pending</span></span>
+                  </td>
+                  <td>360.0 m</td>
+                  <td>&gt;= 400 m desirable (or declared in Schedule D)</td>
+                  <td>IRC:SP:84-2019 Clause 2.9 / Schedule D</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.1): <code>Curve Sr 131 | Ch 137+958.50m | R=360.000m</code></div></td>
+                  <td>Widen curve from 360.0 m to &gt;= 400 m (or declared in Schedule D) and record deviation in Schedule D. [AI-Verified via Qwen2.5-1.5B]</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('a6ee9845-d889-4bfa-97c7-e93ce4bea396','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('a6ee9845-d889-4bfa-97c7-e93ce4bea396','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('a6ee9845-d889-4bfa-97c7-e93ce4bea396','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-c7e1de16-b1dc-46c2-a2f0-a85bf50b395f' data-sev='Critical' data-status='Pending'>
+                  <td><span class='badge sev-Critical'>Critical</span></td>
+                  <td>
+                    <strong>Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum</strong>
+                    <div class='muted'>`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 139 | Ch 138+690.28m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-c7e1de16-b1dc-46c2-a2f0-a85bf50b395f'>Pending</span></span>
+                  </td>
+                  <td>230.0 m</td>
+                  <td>&gt;= 250 m abs min (400 m desirable)</td>
+                  <td>IRC:SP:84-2019 Clause 2.9</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.1): <code>Curve Sr 139 | Ch 138+690.28m | R=230.000m</code></div></td>
+                  <td>Realign horizontal curve radius at 230.0 m to &gt;= 250 m absolute minimum (400 m desirable) per IRC:SP84-2019 Clause 2.9. [AI-Verified via Qwen2.5-1.5B]</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('c7e1de16-b1dc-46c2-a2f0-a85bf50b395f','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('c7e1de16-b1dc-46c2-a2f0-a85bf50b395f','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('c7e1de16-b1dc-46c2-a2f0-a85bf50b395f','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-8f314892-a899-415f-bc5f-4da6bbbd05ff' data-sev='Critical' data-status='Pending'>
+                  <td><span class='badge sev-Critical'>Critical</span></td>
+                  <td>
+                    <strong>Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum</strong>
+                    <div class='muted'>`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 151 | Ch 139+811.65m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-8f314892-a899-415f-bc5f-4da6bbbd05ff'>Pending</span></span>
+                  </td>
+                  <td>230.0 m</td>
+                  <td>&gt;= 250 m abs min (400 m desirable)</td>
+                  <td>IRC:SP:84-2019 Clause 2.9</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.1): <code>Curve Sr 151 | Ch 139+811.65m | R=230.000m</code></div></td>
+                  <td>Realign horizontal curve radius at 230.0 m to &gt;= 250 m absolute minimum (400 m desirable) per IRC:SP84-2019 Clause 2.9. [AI-Verified via Qwen2.5-1.5B]</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('8f314892-a899-415f-bc5f-4da6bbbd05ff','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('8f314892-a899-415f-bc5f-4da6bbbd05ff','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('8f314892-a899-415f-bc5f-4da6bbbd05ff','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-de1976c1-8b95-4c04-a207-4a7cb6eb1633' data-sev='Critical' data-status='Pending'>
+                  <td><span class='badge sev-Critical'>Critical</span></td>
+                  <td>
+                    <strong>Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum</strong>
+                    <div class='muted'>`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 155 | Ch 140+089.62m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-de1976c1-8b95-4c04-a207-4a7cb6eb1633'>Pending</span></span>
+                  </td>
+                  <td>230.0 m</td>
+                  <td>&gt;= 250 m abs min (400 m desirable)</td>
+                  <td>IRC:SP:84-2019 Clause 2.9</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.1): <code>Curve Sr 155 | Ch 140+089.62m | R=230.000m</code></div></td>
+                  <td>Realign curve radius to &gt;= 250 m (desirable &gt;= 400 m) or document geometric exception.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('de1976c1-8b95-4c04-a207-4a7cb6eb1633','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('de1976c1-8b95-4c04-a207-4a7cb6eb1633','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('de1976c1-8b95-4c04-a207-4a7cb6eb1633','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-3dbc6341-42fd-47fa-9878-6dc657b0a4c0' data-sev='Critical' data-status='Pending'>
+                  <td><span class='badge sev-Critical'>Critical</span></td>
+                  <td>
+                    <strong>Horizontal Curve Radius 230.0 m &lt; 250 m Absolute Minimum</strong>
+                    <div class='muted'>`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 189 | Ch 143+784.84m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-3dbc6341-42fd-47fa-9878-6dc657b0a4c0'>Pending</span></span>
+                  </td>
+                  <td>230.0 m</td>
+                  <td>&gt;= 250 m abs min (400 m desirable)</td>
+                  <td>IRC:SP:84-2019 Clause 2.9</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.1): <code>Curve Sr 189 | Ch 143+784.84m | R=230.000m</code></div></td>
+                  <td>Realign curve radius to &gt;= 250 m (desirable &gt;= 400 m) or document geometric exception.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('3dbc6341-42fd-47fa-9878-6dc657b0a4c0','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('3dbc6341-42fd-47fa-9878-6dc657b0a4c0','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('3dbc6341-42fd-47fa-9878-6dc657b0a4c0','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-8e5b162b-0835-42e6-bfbd-ccb1b38d48a2' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Sub-Desirable Curve Radius (360.0 m &lt; 400 m) Outside Schedule D</strong>
+                    <div class='muted'>`Curve Reports NH-753B.xlsx` reports `Curve Sr 229 | Ch 150+843.29m | R=360.000m` below 400 m desirable radius and chainage is not covered in Schedule-D Annexure-II speed deviations.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-8e5b162b-0835-42e6-bfbd-ccb1b38d48a2'>Pending</span></span>
+                  </td>
+                  <td>360.0 m</td>
+                  <td>&gt;= 400 m desirable (or declared in Schedule D)</td>
+                  <td>IRC:SP:84-2019 Clause 2.9 / Schedule D</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.1): <code>Curve Sr 229 | Ch 150+843.29m | R=360.000m</code></div></td>
+                  <td>Increase radius to &gt;= 400 m or record speed/radius deviation in Schedule D.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('8e5b162b-0835-42e6-bfbd-ccb1b38d48a2','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('8e5b162b-0835-42e6-bfbd-ccb1b38d48a2','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('8e5b162b-0835-42e6-bfbd-ccb1b38d48a2','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-b4d184b5-f354-4d86-b219-fec678b778d1' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Mixed Existing Chainage in Schedule B Design Table: MinorBridge #19 (Existing Ch 150+250)</strong>
+                    <div class='muted'>`Schedule B (NH-753B).pdf` lists `MinorBridge #19 (Existing Ch 150+250)` using Existing Chainage inside a Design Chainage structure table.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-b4d184b5-f354-4d86-b219-fec678b778d1'>Pending</span></span>
+                  </td>
+                  <td>MinorBridge #19 (Existing Ch 150+250)</td>
+                  <td>Design Chainage (km)</td>
+                  <td>Schedule-B Structure Inventory Consistency</td>
+                  <td><div><strong>Schedule B (NH-753B).pdf</strong> (p.40): <code>MinorBridge #19 (Existing Ch 150+250)</code></div></td>
+                  <td>Convert and verify the structure's Design Chainage with a Chainage Equation table.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('b4d184b5-f354-4d86-b219-fec678b778d1','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('b4d184b5-f354-4d86-b219-fec678b778d1','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('b4d184b5-f354-4d86-b219-fec678b778d1','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-cc649505-3530-47fa-aba9-d1cd630b1bed' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 29) in `Curve Reports NH-753B.xlsx` [REF1]</strong>
+                    <div class='muted'>29 cell(s) in sheet `REF1` of `Curve Reports NH-753B.xlsx` evaluate to Excel error `NA` (samples: R15C12, R34C12, R38C12, R42C12, R46C12).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-cc649505-3530-47fa-aba9-d1cd630b1bed'>Pending</span></span>
+                  </td>
+                  <td>NA (29 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.9): <code>NA across 29 cell(s): R15C12, R34C12, R38C12, R42C12, R46C12</code></div></td>
+                  <td>Fix broken formula references in sheet `REF1` (starting at R15C12, R34C12, R38C12, R42C12, R46C12).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('cc649505-3530-47fa-aba9-d1cd630b1bed','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('cc649505-3530-47fa-aba9-d1cd630b1bed','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('cc649505-3530-47fa-aba9-d1cd630b1bed','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-7e16b4b1-e0cc-4750-97ee-f66dea3bf744' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 22) in `Curve Reports NH-753B.xlsx` [e%]</strong>
+                    <div class='muted'>22 cell(s) in sheet `e%` of `Curve Reports NH-753B.xlsx` evaluate to Excel error `NA` (samples: R7C2, R8C2, R9C2, R10C2, R12C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-7e16b4b1-e0cc-4750-97ee-f66dea3bf744'>Pending</span></span>
+                  </td>
+                  <td>NA (22 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.10): <code>NA across 22 cell(s): R7C2, R8C2, R9C2, R10C2, R12C2</code></div></td>
+                  <td>Fix broken formula references in sheet `e%` (starting at R7C2, R8C2, R9C2, R10C2, R12C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('7e16b4b1-e0cc-4750-97ee-f66dea3bf744','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('7e16b4b1-e0cc-4750-97ee-f66dea3bf744','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('7e16b4b1-e0cc-4750-97ee-f66dea3bf744','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-c9d1e763-522b-4d00-a0b5-904f35c951b8' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Value × 1) in `Curve Reports NH-753B.xlsx` [e%]</strong>
+                    <div class='muted'>1 cell(s) in sheet `e%` of `Curve Reports NH-753B.xlsx` evaluate to Excel error `Value` (samples: R3C6).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-c9d1e763-522b-4d00-a0b5-904f35c951b8'>Pending</span></span>
+                  </td>
+                  <td>Value (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Curve Reports NH-753B.xlsx</strong> (p.10): <code>Value across 1 cell(s): R3C6</code></div></td>
+                  <td>Fix broken formula references in sheet `e%` (starting at R3C6).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('c9d1e763-522b-4d00-a0b5-904f35c951b8','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('c9d1e763-522b-4d00-a0b5-904f35c951b8','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('c9d1e763-522b-4d00-a0b5-904f35c951b8','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-ae68f236-26ec-4baf-a734-32cac8dca63e' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 13) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS Light]</strong>
+                    <div class='muted'>13 cell(s) in sheet `ABS Light` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R7C2, R7C7, R9C2, R9C7).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-ae68f236-26ec-4baf-a734-32cac8dca63e'>Pending</span></span>
+                  </td>
+                  <td>Ref (13 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.57): <code>Ref across 13 cell(s): R1C1, R7C2, R7C7, R9C2, R9C7</code></div></td>
+                  <td>Fix broken formula references in sheet `ABS Light` (starting at R1C1, R7C2, R7C7, R9C2, R9C7).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('ae68f236-26ec-4baf-a734-32cac8dca63e','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('ae68f236-26ec-4baf-a734-32cac8dca63e','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('ae68f236-26ec-4baf-a734-32cac8dca63e','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-e318e647-651b-4ef5-b092-bdfbca9884bd' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 8) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS Retaining]</strong>
+                    <div class='muted'>8 cell(s) in sheet `ABS Retaining` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R6C4, R8C4, R10C4, R12C4).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-e318e647-651b-4ef5-b092-bdfbca9884bd'>Pending</span></span>
+                  </td>
+                  <td>Ref (8 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.61): <code>Ref across 8 cell(s): R1C1, R6C4, R8C4, R10C4, R12C4</code></div></td>
+                  <td>Fix broken formula references in sheet `ABS Retaining` (starting at R1C1, R6C4, R8C4, R10C4, R12C4).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('e318e647-651b-4ef5-b092-bdfbca9884bd','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('e318e647-651b-4ef5-b092-bdfbca9884bd','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('e318e647-651b-4ef5-b092-bdfbca9884bd','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-a856cfce-a6e2-4292-9739-ebdc781665a0' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS Retaining.]</strong>
+                    <div class='muted'>3 cell(s) in sheet `ABS Retaining.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R8C4, R9C4, R10C4).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-a856cfce-a6e2-4292-9739-ebdc781665a0'>Pending</span></span>
+                  </td>
+                  <td>NA (3 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.36): <code>NA across 3 cell(s): R8C4, R9C4, R10C4</code></div></td>
+                  <td>Fix broken formula references in sheet `ABS Retaining.` (starting at R8C4, R9C4, R10C4).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('a856cfce-a6e2-4292-9739-ebdc781665a0','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('a856cfce-a6e2-4292-9739-ebdc781665a0','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('a856cfce-a6e2-4292-9739-ebdc781665a0','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-e450dfdb-48db-46d5-ad0b-8337521f1b53' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS-Re wall]</strong>
+                    <div class='muted'>3 cell(s) in sheet `ABS-Re wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R15C3, R15C6, R15C7).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-e450dfdb-48db-46d5-ad0b-8337521f1b53'>Pending</span></span>
+                  </td>
+                  <td>Ref (3 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.38): <code>Ref across 3 cell(s): R15C3, R15C6, R15C7</code></div></td>
+                  <td>Fix broken formula references in sheet `ABS-Re wall` (starting at R15C3, R15C6, R15C7).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('e450dfdb-48db-46d5-ad0b-8337521f1b53','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('e450dfdb-48db-46d5-ad0b-8337521f1b53','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('e450dfdb-48db-46d5-ad0b-8337521f1b53','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-b5c7cbde-775c-40ef-9805-0436e3dd27eb' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 42) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS. OF FURNITURE]</strong>
+                    <div class='muted'>42 cell(s) in sheet `ABS. OF FURNITURE` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R7C2, R7C7, R9C2, R9C7).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-b5c7cbde-775c-40ef-9805-0436e3dd27eb'>Pending</span></span>
+                  </td>
+                  <td>Ref (42 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.55): <code>Ref across 42 cell(s): R1C1, R7C2, R7C7, R9C2, R9C7</code></div></td>
+                  <td>Fix broken formula references in sheet `ABS. OF FURNITURE` (starting at R1C1, R7C2, R7C7, R9C2, R9C7).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('b5c7cbde-775c-40ef-9805-0436e3dd27eb','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('b5c7cbde-775c-40ef-9805-0436e3dd27eb','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('b5c7cbde-775c-40ef-9805-0436e3dd27eb','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-df467302-218a-41b8-972b-0e591030e71e' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Abs-Misc]</strong>
+                    <div class='muted'>3 cell(s) in sheet `Abs-Misc` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R12C9, R13C9, R29C8).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-df467302-218a-41b8-972b-0e591030e71e'>Pending</span></span>
+                  </td>
+                  <td>Ref (3 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.20): <code>Ref across 3 cell(s): R12C9, R13C9, R29C8</code></div></td>
+                  <td>Fix broken formula references in sheet `Abs-Misc` (starting at R12C9, R13C9, R29C8).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('df467302-218a-41b8-972b-0e591030e71e','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('df467302-218a-41b8-972b-0e591030e71e','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('df467302-218a-41b8-972b-0e591030e71e','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-0c955c41-5324-4a7c-b33a-64662de01324' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 27) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Abs-SR(Wid)]</strong>
+                    <div class='muted'>27 cell(s) in sheet `Abs-SR(Wid)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R6C2, R6C7, R8C2, R8C7, R10C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-0c955c41-5324-4a7c-b33a-64662de01324'>Pending</span></span>
+                  </td>
+                  <td>Ref (27 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.28): <code>Ref across 27 cell(s): R6C2, R6C7, R8C2, R8C7, R10C2</code></div></td>
+                  <td>Fix broken formula references in sheet `Abs-SR(Wid)` (starting at R6C2, R6C7, R8C2, R8C7, R10C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('0c955c41-5324-4a7c-b33a-64662de01324','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('0c955c41-5324-4a7c-b33a-64662de01324','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('0c955c41-5324-4a7c-b33a-64662de01324','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-67c6aa32-2952-4c5a-9c29-2dc4651731a4' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 17) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Abs-Toll]</strong>
+                    <div class='muted'>17 cell(s) in sheet `Abs-Toll` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R12C4, R12C5, R12C7, R14C4).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-67c6aa32-2952-4c5a-9c29-2dc4651731a4'>Pending</span></span>
+                  </td>
+                  <td>Ref (17 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.14): <code>Ref across 17 cell(s): R1C1, R12C4, R12C5, R12C7, R14C4</code></div></td>
+                  <td>Fix broken formula references in sheet `Abs-Toll` (starting at R1C1, R12C4, R12C5, R12C7, R14C4).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('67c6aa32-2952-4c5a-9c29-2dc4651731a4','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('67c6aa32-2952-4c5a-9c29-2dc4651731a4','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('67c6aa32-2952-4c5a-9c29-2dc4651731a4','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-c3ebb7d5-283c-48e1-a9cf-e22dc73ea292' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 132) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [CD Works]</strong>
+                    <div class='muted'>132 cell(s) in sheet `CD Works` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R6C16, R6C22, R7C16, R7C22, R8C16).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-c3ebb7d5-283c-48e1-a9cf-e22dc73ea292'>Pending</span></span>
+                  </td>
+                  <td>Ref (132 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.70): <code>Ref across 132 cell(s): R6C16, R6C22, R7C16, R7C22, R8C16</code></div></td>
+                  <td>Fix broken formula references in sheet `CD Works` (starting at R6C16, R6C22, R7C16, R7C22, R8C16).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('c3ebb7d5-283c-48e1-a9cf-e22dc73ea292','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('c3ebb7d5-283c-48e1-a9cf-e22dc73ea292','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('c3ebb7d5-283c-48e1-a9cf-e22dc73ea292','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-f4f3b82e-db83-4947-a5b5-d3c6114bff8e' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 136) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Ch. Retaining wall]</strong>
+                    <div class='muted'>136 cell(s) in sheet `Ch. Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R33C8, R34C8, R35C8, R36C8, R37C8).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-f4f3b82e-db83-4947-a5b5-d3c6114bff8e'>Pending</span></span>
+                  </td>
+                  <td>NA (136 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.65): <code>NA across 136 cell(s): R33C8, R34C8, R35C8, R36C8, R37C8</code></div></td>
+                  <td>Fix broken formula references in sheet `Ch. Retaining wall` (starting at R33C8, R34C8, R35C8, R36C8, R37C8).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('f4f3b82e-db83-4947-a5b5-d3c6114bff8e','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('f4f3b82e-db83-4947-a5b5-d3c6114bff8e','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('f4f3b82e-db83-4947-a5b5-d3c6114bff8e','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-1c6a58e8-354b-4641-a5d6-52cc814bf11a' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Ch. Retaining wall]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Ch. Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-1c6a58e8-354b-4641-a5d6-52cc814bf11a'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.65): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `Ch. Retaining wall` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('1c6a58e8-354b-4641-a5d6-52cc814bf11a','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('1c6a58e8-354b-4641-a5d6-52cc814bf11a','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('1c6a58e8-354b-4641-a5d6-52cc814bf11a','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-9d391f51-00fe-4292-bc11-e5c885f35b95' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 41) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Crash Barrier Qty]</strong>
+                    <div class='muted'>41 cell(s) in sheet `Crash Barrier Qty` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R4C10, R5C10, R6C10, R8C10, R9C10).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-9d391f51-00fe-4292-bc11-e5c885f35b95'>Pending</span></span>
+                  </td>
+                  <td>NA (41 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.54): <code>NA across 41 cell(s): R4C10, R5C10, R6C10, R8C10, R9C10</code></div></td>
+                  <td>Fix broken formula references in sheet `Crash Barrier Qty` (starting at R4C10, R5C10, R6C10, R8C10, R9C10).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('9d391f51-00fe-4292-bc11-e5c885f35b95','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('9d391f51-00fe-4292-bc11-e5c885f35b95','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('9d391f51-00fe-4292-bc11-e5c885f35b95','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-4145c94f-9e13-479f-ae7d-e9233bb6d3ef' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Crash Barrier Qty]</strong>
+                    <div class='muted'>3 cell(s) in sheet `Crash Barrier Qty` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R58C2, R59C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-4145c94f-9e13-479f-ae7d-e9233bb6d3ef'>Pending</span></span>
+                  </td>
+                  <td>Ref (3 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.54): <code>Ref across 3 cell(s): R1C1, R58C2, R59C2</code></div></td>
+                  <td>Fix broken formula references in sheet `Crash Barrier Qty` (starting at R1C1, R58C2, R59C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('4145c94f-9e13-479f-ae7d-e9233bb6d3ef','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('4145c94f-9e13-479f-ae7d-e9233bb6d3ef','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('4145c94f-9e13-479f-ae7d-e9233bb6d3ef','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-41512e55-249d-4ac4-911f-15fe8e611d47' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 39) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Fill Volume Quantity]</strong>
+                    <div class='muted'>39 cell(s) in sheet `Fill Volume Quantity` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R8C2, R8C3, R8C10, R8C11, R8C15).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-41512e55-249d-4ac4-911f-15fe8e611d47'>Pending</span></span>
+                  </td>
+                  <td>Ref (39 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.12): <code>Ref across 39 cell(s): R8C2, R8C3, R8C10, R8C11, R8C15</code></div></td>
+                  <td>Fix broken formula references in sheet `Fill Volume Quantity` (starting at R8C2, R8C3, R8C10, R8C11, R8C15).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('41512e55-249d-4ac4-911f-15fe8e611d47','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('41512e55-249d-4ac4-911f-15fe8e611d47','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('41512e55-249d-4ac4-911f-15fe8e611d47','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-83113568-5508-4c13-8e31-6e209110eaf4' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 2) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Grade Seperator]</strong>
+                    <div class='muted'>2 cell(s) in sheet `Grade Seperator` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R22C17, R23C17).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-83113568-5508-4c13-8e31-6e209110eaf4'>Pending</span></span>
+                  </td>
+                  <td>NA (2 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.71): <code>NA across 2 cell(s): R22C17, R23C17</code></div></td>
+                  <td>Fix broken formula references in sheet `Grade Seperator` (starting at R22C17, R23C17).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('83113568-5508-4c13-8e31-6e209110eaf4','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('83113568-5508-4c13-8e31-6e209110eaf4','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('83113568-5508-4c13-8e31-6e209110eaf4','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-409f3301-048e-4395-85ca-d5ca49af4b76' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 5) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Grade Seperator]</strong>
+                    <div class='muted'>5 cell(s) in sheet `Grade Seperator` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R22C16, R22C19, R23C16, R23C19, R25C19).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-409f3301-048e-4395-85ca-d5ca49af4b76'>Pending</span></span>
+                  </td>
+                  <td>Ref (5 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.71): <code>Ref across 5 cell(s): R22C16, R22C19, R23C16, R23C19, R25C19</code></div></td>
+                  <td>Fix broken formula references in sheet `Grade Seperator` (starting at R22C16, R22C19, R23C16, R23C19, R25C19).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('409f3301-048e-4395-85ca-d5ca49af4b76','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('409f3301-048e-4395-85ca-d5ca49af4b76','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('409f3301-048e-4395-85ca-d5ca49af4b76','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-ca06e328-a7c3-4ef2-8459-dc9932f0fc63' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Div0 × 13) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [IMS]</strong>
+                    <div class='muted'>13 cell(s) in sheet `IMS` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Div0` (samples: R6C7, R7C8, R8C8, R9C8, R13C7).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-ca06e328-a7c3-4ef2-8459-dc9932f0fc63'>Pending</span></span>
+                  </td>
+                  <td>Div0 (13 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.74): <code>Div0 across 13 cell(s): R6C7, R7C8, R8C8, R9C8, R13C7</code></div></td>
+                  <td>Fix broken formula references in sheet `IMS` (starting at R6C7, R7C8, R8C8, R9C8, R13C7).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('ca06e328-a7c3-4ef2-8459-dc9932f0fc63','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('ca06e328-a7c3-4ef2-8459-dc9932f0fc63','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('ca06e328-a7c3-4ef2-8459-dc9932f0fc63','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-e98e9c4f-3464-4d6f-aa50-8e22215bb57d' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [IMS]</strong>
+                    <div class='muted'>1 cell(s) in sheet `IMS` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-e98e9c4f-3464-4d6f-aa50-8e22215bb57d'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.74): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `IMS` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('e98e9c4f-3464-4d6f-aa50-8e22215bb57d','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('e98e9c4f-3464-4d6f-aa50-8e22215bb57d','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('e98e9c4f-3464-4d6f-aa50-8e22215bb57d','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-5602694b-a614-4bec-99a5-43910f945658' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 264) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MEAS. OF FURNITURE]</strong>
+                    <div class='muted'>264 cell(s) in sheet `MEAS. OF FURNITURE` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R11C2, R11C3, R11C6, R11C9).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-5602694b-a614-4bec-99a5-43910f945658'>Pending</span></span>
+                  </td>
+                  <td>Ref (264 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.56): <code>Ref across 264 cell(s): R1C1, R11C2, R11C3, R11C6, R11C9</code></div></td>
+                  <td>Fix broken formula references in sheet `MEAS. OF FURNITURE` (starting at R1C1, R11C2, R11C3, R11C6, R11C9).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('5602694b-a614-4bec-99a5-43910f945658','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('5602694b-a614-4bec-99a5-43910f945658','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('5602694b-a614-4bec-99a5-43910f945658','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-33ec7915-f277-436f-8406-78e9fe15c490' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 38) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Light]</strong>
+                    <div class='muted'>38 cell(s) in sheet `MES Light` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R9C5, R9C9, R10C5, R10C9).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-33ec7915-f277-436f-8406-78e9fe15c490'>Pending</span></span>
+                  </td>
+                  <td>Ref (38 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.58): <code>Ref across 38 cell(s): R1C1, R9C5, R9C9, R10C5, R10C9</code></div></td>
+                  <td>Fix broken formula references in sheet `MES Light` (starting at R1C1, R9C5, R9C9, R10C5, R10C9).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('33ec7915-f277-436f-8406-78e9fe15c490','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('33ec7915-f277-436f-8406-78e9fe15c490','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('33ec7915-f277-436f-8406-78e9fe15c490','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-40364ec0-cc7b-4180-a93d-cfe274187176' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 23) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Retaining wall]</strong>
+                    <div class='muted'>23 cell(s) in sheet `MES Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R7C2, R15C2, R22C2, R29C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-40364ec0-cc7b-4180-a93d-cfe274187176'>Pending</span></span>
+                  </td>
+                  <td>Ref (23 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.62): <code>Ref across 23 cell(s): R1C1, R7C2, R15C2, R22C2, R29C2</code></div></td>
+                  <td>Fix broken formula references in sheet `MES Retaining wall` (starting at R1C1, R7C2, R15C2, R22C2, R29C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('40364ec0-cc7b-4180-a93d-cfe274187176','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('40364ec0-cc7b-4180-a93d-cfe274187176','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('40364ec0-cc7b-4180-a93d-cfe274187176','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-6715a095-5bd6-4aa0-bace-1567fdd2852e' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Sesa Retaining wall]</strong>
+                    <div class='muted'>1 cell(s) in sheet `MES Sesa Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R45C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-6715a095-5bd6-4aa0-bace-1567fdd2852e'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.66): <code>Ref across 1 cell(s): R45C2</code></div></td>
+                  <td>Fix broken formula references in sheet `MES Sesa Retaining wall` (starting at R45C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('6715a095-5bd6-4aa0-bace-1567fdd2852e','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('6715a095-5bd6-4aa0-bace-1567fdd2852e','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('6715a095-5bd6-4aa0-bace-1567fdd2852e','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-96955b40-e6e3-48a4-a450-47d28fb1b6b3' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Toe Wall]</strong>
+                    <div class='muted'>1 cell(s) in sheet `MES Toe Wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R32C3).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-96955b40-e6e3-48a4-a450-47d28fb1b6b3'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.32): <code>Ref across 1 cell(s): R32C3</code></div></td>
+                  <td>Fix broken formula references in sheet `MES Toe Wall` (starting at R32C3).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('96955b40-e6e3-48a4-a450-47d28fb1b6b3','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('96955b40-e6e3-48a4-a450-47d28fb1b6b3','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('96955b40-e6e3-48a4-a450-47d28fb1b6b3','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-0dd56195-230e-49fc-897c-1f10991a12cd' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Major Bridge]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Major Bridge` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-0dd56195-230e-49fc-897c-1f10991a12cd'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.69): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `Major Bridge` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('0dd56195-230e-49fc-897c-1f10991a12cd','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('0dd56195-230e-49fc-897c-1f10991a12cd','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('0dd56195-230e-49fc-897c-1f10991a12cd','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-e5b05ce7-4799-46f9-9c30-6c27193172b7' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 6) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-RE Wall]</strong>
+                    <div class='muted'>6 cell(s) in sheet `Mes-RE Wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R64C9, R64C10, R66C9, R66C10, R67C9).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-e5b05ce7-4799-46f9-9c30-6c27193172b7'>Pending</span></span>
+                  </td>
+                  <td>Ref (6 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.39): <code>Ref across 6 cell(s): R64C9, R64C10, R66C9, R66C10, R67C9</code></div></td>
+                  <td>Fix broken formula references in sheet `Mes-RE Wall` (starting at R64C9, R64C10, R66C9, R66C10, R67C9).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('e5b05ce7-4799-46f9-9c30-6c27193172b7','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('e5b05ce7-4799-46f9-9c30-6c27193172b7','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('e5b05ce7-4799-46f9-9c30-6c27193172b7','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-535ccdd4-d635-40fc-8f60-b921d6420168' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 4) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-SR(RE)]</strong>
+                    <div class='muted'>4 cell(s) in sheet `Mes-SR(RE)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R30C16, R30C18, R49C16, R49C18).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-535ccdd4-d635-40fc-8f60-b921d6420168'>Pending</span></span>
+                  </td>
+                  <td>Ref (4 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.17): <code>Ref across 4 cell(s): R30C16, R30C18, R49C16, R49C18</code></div></td>
+                  <td>Fix broken formula references in sheet `Mes-SR(RE)` (starting at R30C16, R30C18, R49C16, R49C18).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('535ccdd4-d635-40fc-8f60-b921d6420168','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('535ccdd4-d635-40fc-8f60-b921d6420168','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('535ccdd4-d635-40fc-8f60-b921d6420168','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-835ec209-ebf2-4956-8294-2564ef4e0309' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 145) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-SR(Wid)]</strong>
+                    <div class='muted'>145 cell(s) in sheet `Mes-SR(Wid)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R10C6, R10C7, R10C9, R11C2, R11C3).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-835ec209-ebf2-4956-8294-2564ef4e0309'>Pending</span></span>
+                  </td>
+                  <td>Ref (145 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.29): <code>Ref across 145 cell(s): R10C6, R10C7, R10C9, R11C2, R11C3</code></div></td>
+                  <td>Fix broken formula references in sheet `Mes-SR(Wid)` (starting at R10C6, R10C7, R10C9, R11C2, R11C3).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('835ec209-ebf2-4956-8294-2564ef4e0309','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('835ec209-ebf2-4956-8294-2564ef4e0309','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('835ec209-ebf2-4956-8294-2564ef4e0309','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-c54343a5-e7fc-4e34-a597-775c4c5b724c' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 18) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-Toll]</strong>
+                    <div class='muted'>18 cell(s) in sheet `Mes-Toll` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R35C7, R88C7, R89C7, R90C7, R95C7).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-c54343a5-e7fc-4e34-a597-775c4c5b724c'>Pending</span></span>
+                  </td>
+                  <td>Ref (18 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.15): <code>Ref across 18 cell(s): R35C7, R88C7, R89C7, R90C7, R95C7</code></div></td>
+                  <td>Fix broken formula references in sheet `Mes-Toll` (starting at R35C7, R88C7, R89C7, R90C7, R95C7).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('c54343a5-e7fc-4e34-a597-775c4c5b724c','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('c54343a5-e7fc-4e34-a597-775c4c5b724c','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('c54343a5-e7fc-4e34-a597-775c4c5b724c','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-4bb241d0-bb34-4f42-82ba-418e2a652a61' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 15) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge]</strong>
+                    <div class='muted'>15 cell(s) in sheet `Minor Bridge` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R5C22, R6C22, R7C22, R8C22, R9C22).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-4bb241d0-bb34-4f42-82ba-418e2a652a61'>Pending</span></span>
+                  </td>
+                  <td>NA (15 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.68): <code>NA across 15 cell(s): R5C22, R6C22, R7C22, R8C22, R9C22</code></div></td>
+                  <td>Fix broken formula references in sheet `Minor Bridge` (starting at R5C22, R6C22, R7C22, R8C22, R9C22).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('4bb241d0-bb34-4f42-82ba-418e2a652a61','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('4bb241d0-bb34-4f42-82ba-418e2a652a61','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('4bb241d0-bb34-4f42-82ba-418e2a652a61','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-283f932a-a2c7-4054-9410-d7027403e7f5' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 5) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge]</strong>
+                    <div class='muted'>5 cell(s) in sheet `Minor Bridge` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R27C24, R28C24, R32C25, R33C25).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-283f932a-a2c7-4054-9410-d7027403e7f5'>Pending</span></span>
+                  </td>
+                  <td>Ref (5 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.68): <code>Ref across 5 cell(s): R1C1, R27C24, R28C24, R32C25, R33C25</code></div></td>
+                  <td>Fix broken formula references in sheet `Minor Bridge` (starting at R1C1, R27C24, R28C24, R32C25, R33C25).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('283f932a-a2c7-4054-9410-d7027403e7f5','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('283f932a-a2c7-4054-9410-d7027403e7f5','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('283f932a-a2c7-4054-9410-d7027403e7f5','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-1dcab9d9-4d9e-4913-8379-359621e4113c' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 15) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge (2)]</strong>
+                    <div class='muted'>15 cell(s) in sheet `Minor Bridge (2)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R5C20, R6C20, R7C20, R8C20, R9C20).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-1dcab9d9-4d9e-4913-8379-359621e4113c'>Pending</span></span>
+                  </td>
+                  <td>NA (15 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.67): <code>NA across 15 cell(s): R5C20, R6C20, R7C20, R8C20, R9C20</code></div></td>
+                  <td>Fix broken formula references in sheet `Minor Bridge (2)` (starting at R5C20, R6C20, R7C20, R8C20, R9C20).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('1dcab9d9-4d9e-4913-8379-359621e4113c','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('1dcab9d9-4d9e-4913-8379-359621e4113c','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('1dcab9d9-4d9e-4913-8379-359621e4113c','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-db663a3c-d19e-4260-8f82-0cce33ab5053' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 5) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge (2)]</strong>
+                    <div class='muted'>5 cell(s) in sheet `Minor Bridge (2)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R27C22, R28C22, R32C23, R33C23).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-db663a3c-d19e-4260-8f82-0cce33ab5053'>Pending</span></span>
+                  </td>
+                  <td>Ref (5 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.67): <code>Ref across 5 cell(s): R1C1, R27C22, R28C22, R32C23, R33C23</code></div></td>
+                  <td>Fix broken formula references in sheet `Minor Bridge (2)` (starting at R1C1, R27C22, R28C22, R32C23, R33C23).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('db663a3c-d19e-4260-8f82-0cce33ab5053','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('db663a3c-d19e-4260-8f82-0cce33ab5053','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('db663a3c-d19e-4260-8f82-0cce33ab5053','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-80d07a68-79a1-42a4-a5e2-b29c9fcf9d38' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 21) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Net Cut Fill Volume.]</strong>
+                    <div class='muted'>21 cell(s) in sheet `Net Cut Fill Volume.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R8C2, R9C2, R10C2, R11C2, R12C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-80d07a68-79a1-42a4-a5e2-b29c9fcf9d38'>Pending</span></span>
+                  </td>
+                  <td>Ref (21 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.13): <code>Ref across 21 cell(s): R8C2, R9C2, R10C2, R11C2, R12C2</code></div></td>
+                  <td>Fix broken formula references in sheet `Net Cut Fill Volume.` (starting at R8C2, R9C2, R10C2, R11C2, R12C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('80d07a68-79a1-42a4-a5e2-b29c9fcf9d38','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('80d07a68-79a1-42a4-a5e2-b29c9fcf9d38','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('80d07a68-79a1-42a4-a5e2-b29c9fcf9d38','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-5cdcfe96-092b-4d16-bdf0-aa221ed0c1f1' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 84) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Normative]</strong>
+                    <div class='muted'>84 cell(s) in sheet `Normative` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R12C1, R14C3, R14C6, R14C7, R14C9).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-5cdcfe96-092b-4d16-bdf0-aa221ed0c1f1'>Pending</span></span>
+                  </td>
+                  <td>Ref (84 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.1): <code>Ref across 84 cell(s): R12C1, R14C3, R14C6, R14C7, R14C9</code></div></td>
+                  <td>Fix broken formula references in sheet `Normative` (starting at R12C1, R14C3, R14C6, R14C7, R14C9).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('5cdcfe96-092b-4d16-bdf0-aa221ed0c1f1','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('5cdcfe96-092b-4d16-bdf0-aa221ed0c1f1','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('5cdcfe96-092b-4d16-bdf0-aa221ed0c1f1','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-737d29c5-ef11-46c0-8783-3f6a9d71582c' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Railway Structures]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Railway Structures` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R6C18).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-737d29c5-ef11-46c0-8783-3f6a9d71582c'>Pending</span></span>
+                  </td>
+                  <td>NA (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.72): <code>NA across 1 cell(s): R6C18</code></div></td>
+                  <td>Fix broken formula references in sheet `Railway Structures` (starting at R6C18).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('737d29c5-ef11-46c0-8783-3f6a9d71582c','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('737d29c5-ef11-46c0-8783-3f6a9d71582c','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('737d29c5-ef11-46c0-8783-3f6a9d71582c','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-664d4a78-054e-4290-918d-e527957a8a04' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Railway Structures]</strong>
+                    <div class='muted'>3 cell(s) in sheet `Railway Structures` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R25C19, R26C19).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-664d4a78-054e-4290-918d-e527957a8a04'>Pending</span></span>
+                  </td>
+                  <td>Ref (3 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.72): <code>Ref across 3 cell(s): R1C1, R25C19, R26C19</code></div></td>
+                  <td>Fix broken formula references in sheet `Railway Structures` (starting at R1C1, R25C19, R26C19).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('664d4a78-054e-4290-918d-e527957a8a04','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('664d4a78-054e-4290-918d-e527957a8a04','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('664d4a78-054e-4290-918d-e527957a8a04','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-7298ccde-87d3-4460-a86d-443509b39b7c' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Retaining Wall Standard Dim.]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Retaining Wall Standard Dim.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-7298ccde-87d3-4460-a86d-443509b39b7c'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.63): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `Retaining Wall Standard Dim.` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('7298ccde-87d3-4460-a86d-443509b39b7c','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('7298ccde-87d3-4460-a86d-443509b39b7c','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('7298ccde-87d3-4460-a86d-443509b39b7c','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-e5302283-5515-4bdb-b4c8-5881a6f12c27' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Standard Retaining wall Qty]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Standard Retaining wall Qty` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-e5302283-5515-4bdb-b4c8-5881a6f12c27'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.59): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `Standard Retaining wall Qty` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('e5302283-5515-4bdb-b4c8-5881a6f12c27','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('e5302283-5515-4bdb-b4c8-5881a6f12c27','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('e5302283-5515-4bdb-b4c8-5881a6f12c27','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-5bb8d8cc-6e44-4e00-b727-f12463b7fa48' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Std Qty BR wall]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Std Qty BR wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-5bb8d8cc-6e44-4e00-b727-f12463b7fa48'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.60): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `Std Qty BR wall` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('5bb8d8cc-6e44-4e00-b727-f12463b7fa48','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('5bb8d8cc-6e44-4e00-b727-f12463b7fa48','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('5bb8d8cc-6e44-4e00-b727-f12463b7fa48','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-03f92904-f1e1-4490-8089-eda78d8606b6' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 128) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Summ-Junction]</strong>
+                    <div class='muted'>128 cell(s) in sheet `Summ-Junction` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R10C3, R11C3, R12C3, R13C3, R14C3).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-03f92904-f1e1-4490-8089-eda78d8606b6'>Pending</span></span>
+                  </td>
+                  <td>NA (128 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.53): <code>NA across 128 cell(s): R10C3, R11C3, R12C3, R13C3, R14C3</code></div></td>
+                  <td>Fix broken formula references in sheet `Summ-Junction` (starting at R10C3, R11C3, R12C3, R13C3, R14C3).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('03f92904-f1e1-4490-8089-eda78d8606b6','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('03f92904-f1e1-4490-8089-eda78d8606b6','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('03f92904-f1e1-4490-8089-eda78d8606b6','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-8ef580bd-6395-47e7-8116-a271db304749' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 12) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Summ-Junction]</strong>
+                    <div class='muted'>12 cell(s) in sheet `Summ-Junction` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R151C2, R152C2, R153C2, R154C2).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-8ef580bd-6395-47e7-8116-a271db304749'>Pending</span></span>
+                  </td>
+                  <td>Ref (12 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.53): <code>Ref across 12 cell(s): R1C1, R151C2, R152C2, R153C2, R154C2</code></div></td>
+                  <td>Fix broken formula references in sheet `Summ-Junction` (starting at R1C1, R151C2, R152C2, R153C2, R154C2).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('8ef580bd-6395-47e7-8116-a271db304749','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('8ef580bd-6395-47e7-8116-a271db304749','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('8ef580bd-6395-47e7-8116-a271db304749','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-50558a2d-4c9b-4533-8c86-3ff3df68ac00' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Summary Str.]</strong>
+                    <div class='muted'>1 cell(s) in sheet `Summary Str.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-50558a2d-4c9b-4533-8c86-3ff3df68ac00'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.64): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `Summary Str.` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('50558a2d-4c9b-4533-8c86-3ff3df68ac00','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('50558a2d-4c9b-4533-8c86-3ff3df68ac00','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('50558a2d-4c9b-4533-8c86-3ff3df68ac00','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-622b664b-c600-453a-996c-b300c06efec9' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (NA × 12) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [TCS Schedule]</strong>
+                    <div class='muted'>12 cell(s) in sheet `TCS Schedule` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R14C26, R14C27, R24C26, R24C27, R30C26).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-622b664b-c600-453a-996c-b300c06efec9'>Pending</span></span>
+                  </td>
+                  <td>NA (12 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.30): <code>NA across 12 cell(s): R14C26, R14C27, R24C26, R24C27, R30C26</code></div></td>
+                  <td>Fix broken formula references in sheet `TCS Schedule` (starting at R14C26, R14C27, R24C26, R24C27, R30C26).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('622b664b-c600-453a-996c-b300c06efec9','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('622b664b-c600-453a-996c-b300c06efec9','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('622b664b-c600-453a-996c-b300c06efec9','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-619dd780-f3dc-4b50-bf85-568d44a6252c' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Div0 × 25) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [UTILITY]</strong>
+                    <div class='muted'>25 cell(s) in sheet `UTILITY` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Div0` (samples: R28C8, R30C8, R32C8, R34C8, R36C8).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-619dd780-f3dc-4b50-bf85-568d44a6252c'>Pending</span></span>
+                  </td>
+                  <td>Div0 (25 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.73): <code>Div0 across 25 cell(s): R28C8, R30C8, R32C8, R34C8, R36C8</code></div></td>
+                  <td>Fix broken formula references in sheet `UTILITY` (starting at R28C8, R30C8, R32C8, R34C8, R36C8).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('619dd780-f3dc-4b50-bf85-568d44a6252c','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('619dd780-f3dc-4b50-bf85-568d44a6252c','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('619dd780-f3dc-4b50-bf85-568d44a6252c','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-c4dad02b-c3cc-49d6-8611-aa3f3d1ae945' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [UTILITY]</strong>
+                    <div class='muted'>1 cell(s) in sheet `UTILITY` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-c4dad02b-c3cc-49d6-8611-aa3f3d1ae945'>Pending</span></span>
+                  </td>
+                  <td>Ref (1 cells)</td>
+                  <td>Valid numeric formula evaluation</td>
+                  <td>BOQ &amp; Engineering Spreadsheet Integrity</td>
+                  <td><div><strong>Cost Estimate - Road works (R4) (15.09.2026).xlsx</strong> (p.73): <code>Ref across 1 cell(s): R1C1</code></div></td>
+                  <td>Fix broken formula references in sheet `UTILITY` (starting at R1C1).</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('c4dad02b-c3cc-49d6-8611-aa3f3d1ae945','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('c4dad02b-c3cc-49d6-8611-aa3f3d1ae945','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('c4dad02b-c3cc-49d6-8611-aa3f3d1ae945','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-5373df8c-e8dd-4bc2-b734-2adf7a75e4da' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `ABS Light`</strong>
+                    <div class='muted'>Items `1` and `3` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-5373df8c-e8dd-4bc2-b734-2adf7a75e4da'>Pending</span></span>
+                  </td>
+                  <td>1 &amp; 3</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('5373df8c-e8dd-4bc2-b734-2adf7a75e4da','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('5373df8c-e8dd-4bc2-b734-2adf7a75e4da','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('5373df8c-e8dd-4bc2-b734-2adf7a75e4da','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-b2b47422-c718-4144-ad6a-2406b811d71f' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `ABS Light`</strong>
+                    <div class='muted'>Items `1` and `4` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-b2b47422-c718-4144-ad6a-2406b811d71f'>Pending</span></span>
+                  </td>
+                  <td>1 &amp; 4</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('b2b47422-c718-4144-ad6a-2406b811d71f','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('b2b47422-c718-4144-ad6a-2406b811d71f','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('b2b47422-c718-4144-ad6a-2406b811d71f','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-c863c067-d81e-448b-8cb2-800ddd751267' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `ABS Light`</strong>
+                    <div class='muted'>Items `3` and `4` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-c863c067-d81e-448b-8cb2-800ddd751267'>Pending</span></span>
+                  </td>
+                  <td>3 &amp; 4</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('c863c067-d81e-448b-8cb2-800ddd751267','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('c863c067-d81e-448b-8cb2-800ddd751267','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('c863c067-d81e-448b-8cb2-800ddd751267','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-3e83b9eb-4f41-4b95-8c27-2ab02eca35c7' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `Abs-Furniture`</strong>
+                    <div class='muted'>Items `14` and `15` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-3e83b9eb-4f41-4b95-8c27-2ab02eca35c7'>Pending</span></span>
+                  </td>
+                  <td>14 &amp; 15</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('3e83b9eb-4f41-4b95-8c27-2ab02eca35c7','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('3e83b9eb-4f41-4b95-8c27-2ab02eca35c7','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('3e83b9eb-4f41-4b95-8c27-2ab02eca35c7','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-4a84c187-4c04-4d36-a358-9cc307b08a39' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `Abs-MCW(Wid)`</strong>
+                    <div class='muted'>Items `9` and `10` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-4a84c187-4c04-4d36-a358-9cc307b08a39'>Pending</span></span>
+                  </td>
+                  <td>9 &amp; 10</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('4a84c187-4c04-4d36-a358-9cc307b08a39','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('4a84c187-4c04-4d36-a358-9cc307b08a39','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('4a84c187-4c04-4d36-a358-9cc307b08a39','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-9cf262d3-45c6-4f84-9b84-e79b6d66ebef' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `ABS. OF FURNITURE`</strong>
+                    <div class='muted'>Items `2` and `6` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-9cf262d3-45c6-4f84-9b84-e79b6d66ebef'>Pending</span></span>
+                  </td>
+                  <td>2 &amp; 6</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('9cf262d3-45c6-4f84-9b84-e79b6d66ebef','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('9cf262d3-45c6-4f84-9b84-e79b6d66ebef','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('9cf262d3-45c6-4f84-9b84-e79b6d66ebef','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+<tr id='row-dcd457fb-18f6-4d91-a20d-8a7320267d8c' data-sev='Major' data-status='Pending'>
+                  <td><span class='badge sev-Major'>Major</span></td>
+                  <td>
+                    <strong>Potential Duplicate BOQ Item in `Abs-SR(Wid)`</strong>
+                    <div class='muted'>Items `9` and `10` share identical unit/clause and &gt;=90% description overlap.</div>
+                    <span class='ai-tag'>AI-Assisted • <span id='st-dcd457fb-18f6-4d91-a20d-8a7320267d8c'>Pending</span></span>
+                  </td>
+                  <td>9 &amp; 10</td>
+                  <td>Unique non-duplicated BOQ line items</td>
+                  <td>MoRTH BOQ Deduplication</td>
+                  <td><span class='muted'>Corpus / Inventory check</span></td>
+                  <td>Verify whether the second line item is duplicated or applies to a distinct sub-head.</td>
+                  <td class='hitl-col'>
+                    <button class='btn-ok' onclick="submitHitl('dcd457fb-18f6-4d91-a20d-8a7320267d8c','Confirmed',null)">Confirm</button>
+                    <button class='btn-warn' onclick="promptHitl('dcd457fb-18f6-4d91-a20d-8a7320267d8c','SeverityEdited')">Edit Sev</button>
+                    <button class='btn-muted' onclick="promptHitl('dcd457fb-18f6-4d91-a20d-8a7320267d8c','Dismissed')">Dismiss</button>
+                  </td>
+                </tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+<script>
+var activeSev = 'ALL';
+function filterSev(s, btn) {
+  activeSev = s;
+  if (btn) {
+    var btns = document.querySelectorAll('#sevFilters button');
+    for (var i = 0; i < btns.length; i++) btns[i].className = '';
+    btn.className = 'active';
+  }
+  applyFilters();
+}
+function applyFilters() {
+  var q = (document.getElementById('searchBox') ? document.getElementById('searchBox').value : '').toLowerCase();
+  var rows = document.querySelectorAll('#obsBody tr');
+  for (var i = 0; i < rows.length; i++) {
+    var sevOk = (activeSev === 'ALL' || rows[i].getAttribute('data-sev') === activeSev);
+    var txtOk = (!q || rows[i].textContent.toLowerCase().indexOf(q) !== -1);
+    rows[i].style.display = (sevOk && txtOk) ? '' : 'none';
+  }
+}
+function focusObs(id) {
+  filterSev('ALL', document.querySelector('#sevFilters button'));
+  var el = document.getElementById('row-' + id);
+  if (el) {
+    el.scrollIntoView({behavior: 'smooth', block: 'center'});
+    el.className = 'flash';
+    setTimeout(function() { el.className = ''; }, 2200);
+  }
+}
+function promptHitl(id, status) {
+  var newSev = null;
+  if (status === 'SeverityEdited') {
+    newSev = prompt('Enter new severity (Critical, Major, Minor, Advisory):', 'Major');
+    if (!newSev) return;
+  }
+  var comment = prompt('Officer rationale required (min 10 characters):', '');
+  if (!comment || comment.trim().length < 10) {
+    alert('Rationale must be at least 10 characters.');
+    return;
+  }
+  submitHitl(id, status, newSev, comment);
+}
+function submitHitl(id, status, newSev, comment) {
+  var name = document.getElementById('officerName').value || 'NHAI Officer';
+  var payload = {
+    obs_id: id,
+    reviewer_name: name,
+    reviewer_role: 'Scrutiny Officer',
+    new_status: status,
+    new_severity: newSev,
+    comment: comment || 'Confirmed by officer'
+  };
+  var xhr = new XMLHttpRequest();
+  xhr.open('POST', '/api/hitl', true);
+  xhr.setRequestHeader('Content-Type', 'application/json');
+  xhr.onreadystatechange = function() {
+    if (xhr.readyState === 4) {
+      if (xhr.status === 200) {
+        var stEl = document.getElementById('st-' + id);
+        if (stEl) stEl.textContent = status + (newSev ? ' (' + newSev + ')' : '');
+      } else {
+        alert('Server error (or viewing static HTML offline): ' + xhr.responseText);
+      }
+    }
+  };
+  xhr.send(JSON.stringify(payload));
+}
+</script>
+</body>
+</html>

@@ -17,7 +17,6 @@ nhai-dpr-reviewer/target/
 # Distribution & runtime output folders
 dist/
 sample_data/
-sample_outputs/
 tools/
 kaggle/backup/
 kaggle/run_output/

@@ -1,0 +1,2428 @@
+{
+  "machine_generated_notice": "All findings are AI/Rule-assisted and require NHAI Officer verification.",
+  "observations": [
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.913920300Z",
+      "description": "No ingested document matched role `DrawingGad` (Structure General Arrangement Drawings (GADs)) in the submitted DPR bundle.",
+      "evidence": [],
+      "expected_value_or_rule": "Structure General Arrangement Drawings (GADs) present",
+      "extracted_value": "Missing",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "NHAI DPR Checklist / Schedule Completeness",
+      "observation_id": "b2376b29-55f9-430c-878d-b0f73ee50ef7",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-INV-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether Structure General Arrangement Drawings (GADs) was omitted or bundled inside another volume and request submission if missing.",
+      "title": "Missing DPR Document Role: Structure General Arrangement Drawings (GADs)"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.913923600Z",
+      "description": "No ingested document matched role `EsiaClearance` (ESIA / Forest & Wildlife Clearance Volume) in the submitted DPR bundle.",
+      "evidence": [],
+      "expected_value_or_rule": "ESIA / Forest & Wildlife Clearance Volume present",
+      "extracted_value": "Missing",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "NHAI DPR Checklist / Schedule Completeness",
+      "observation_id": "30f370ab-c013-4337-8728-10967bddfaa2",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-INV-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether ESIA / Forest & Wildlife Clearance Volume was omitted or bundled inside another volume and request submission if missing.",
+      "title": "Missing DPR Document Role: ESIA / Forest & Wildlife Clearance Volume"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917658800Z",
+      "description": "Sum of 14 deviation stretches in `Schedule D (NH-753B).pdf` equals 24756.0 m, whereas declared Total Length states 24760.0 m.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "Total Length Row",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Annexure-II",
+          "crop_image_path": null,
+          "doc_id": "7975f4cc-b671-4b9b-a191-4ec30dd915b0",
+          "doc_name": "Schedule D (NH-753B).pdf",
+          "doc_role": "ScheduleD",
+          "evidence_id": "769ed31d-5acd-458b-b97f-0c4428567c3d",
+          "page_number": 11,
+          "table_or_drawing_ref": "Deviation in Design Speed",
+          "verbatim_excerpt": "Total Length (m) 24760"
+        }
+      ],
+      "expected_value_or_rule": "24756.0 m (computed sum of intervals)",
+      "extracted_value": "24760.0 m (declared)",
+      "focus_area": "ScheduleCrossCheck",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "Schedule-D Annexure-II",
+      "observation_id": "1b3076ef-d574-406c-b10e-e996bcedcfa7",
+      "original_severity": "Minor",
+      "provenance": {
+        "CrossDocumentGraph": {
+          "check_id": "SCH-X-08"
+        }
+      },
+      "severity": "Minor",
+      "suggested_action": "Correct the Total Length figure in Schedule-D Annexure-II.",
+      "title": "Schedule D Design Speed Deviation Total Length Arithmetic Mismatch"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 137958500,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917760200Z",
+      "description": "`Curve Reports NH-753B.xlsx` reports `Curve Sr 131 | Ch 137+958.50m | R=360.000m` below 400 m desirable radius and chainage is not covered in Schedule-D Annexure-II speed deviations.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 137958500,
+          "chapter_or_schedule": "HCR",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "03c66807-f9c4-41cf-8b02-e549e435207b",
+          "page_number": 1,
+          "table_or_drawing_ref": "HCR",
+          "verbatim_excerpt": "Curve Sr 131 | Ch 137+958.50m | R=360.000m"
+        }
+      ],
+      "expected_value_or_rule": ">= 400 m desirable (or declared in Schedule D)",
+      "extracted_value": "360.0 m",
+      "focus_area": "ScheduleCrossCheck",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "IRC:SP:84-2019 Clause 2.9 / Schedule D",
+      "observation_id": "a6ee9845-d889-4bfa-97c7-e93ce4bea396",
+      "original_severity": "Major",
+      "provenance": {
+        "RagLlmVerified": {
+          "citation_verified": true,
+          "cited_clause_ids": [
+            "irc-sp84-2.9",
+            "irc-sp84-2.7",
+            "irc-sp84-2.6"
+          ]
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Widen curve from 360.0 m to >= 400 m (or declared in Schedule D) and record deviation in Schedule D. [AI-Verified via Qwen2.5-1.5B]",
+      "title": "Sub-Desirable Curve Radius (360.0 m < 400 m) Outside Schedule D"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 138690280,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917765Z",
+      "description": "`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 139 | Ch 138+690.28m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 138690280,
+          "chapter_or_schedule": "HCR",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "9b3ef402-32ca-467c-a561-e684162892de",
+          "page_number": 1,
+          "table_or_drawing_ref": "HCR",
+          "verbatim_excerpt": "Curve Sr 139 | Ch 138+690.28m | R=230.000m"
+        }
+      ],
+      "expected_value_or_rule": ">= 250 m abs min (400 m desirable)",
+      "extracted_value": "230.0 m",
+      "focus_area": "TechnicalValidation",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "IRC:SP:84-2019 Clause 2.9",
+      "observation_id": "c7e1de16-b1dc-46c2-a2f0-a85bf50b395f",
+      "original_severity": "Critical",
+      "provenance": {
+        "RagLlmVerified": {
+          "citation_verified": true,
+          "cited_clause_ids": [
+            "irc-sp84-2.9",
+            "irc-sp84-2.7",
+            "irc-sp84-2.6"
+          ]
+        }
+      },
+      "severity": "Critical",
+      "suggested_action": "Realign horizontal curve radius at 230.0 m to >= 250 m absolute minimum (400 m desirable) per IRC:SP84-2019 Clause 2.9. [AI-Verified via Qwen2.5-1.5B]",
+      "title": "Horizontal Curve Radius 230.0 m < 250 m Absolute Minimum"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 139811650,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917770900Z",
+      "description": "`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 151 | Ch 139+811.65m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 139811650,
+          "chapter_or_schedule": "HCR",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "dabb32d6-3ea7-45e2-b62a-aa3ee3941037",
+          "page_number": 1,
+          "table_or_drawing_ref": "HCR",
+          "verbatim_excerpt": "Curve Sr 151 | Ch 139+811.65m | R=230.000m"
+        }
+      ],
+      "expected_value_or_rule": ">= 250 m abs min (400 m desirable)",
+      "extracted_value": "230.0 m",
+      "focus_area": "TechnicalValidation",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "IRC:SP:84-2019 Clause 2.9",
+      "observation_id": "8f314892-a899-415f-bc5f-4da6bbbd05ff",
+      "original_severity": "Critical",
+      "provenance": {
+        "RagLlmVerified": {
+          "citation_verified": true,
+          "cited_clause_ids": [
+            "irc-sp84-2.9",
+            "irc-sp84-2.7",
+            "irc-sp84-2.6"
+          ]
+        }
+      },
+      "severity": "Critical",
+      "suggested_action": "Realign horizontal curve radius at 230.0 m to >= 250 m absolute minimum (400 m desirable) per IRC:SP84-2019 Clause 2.9. [AI-Verified via Qwen2.5-1.5B]",
+      "title": "Horizontal Curve Radius 230.0 m < 250 m Absolute Minimum"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 140089620,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917774300Z",
+      "description": "`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 155 | Ch 140+089.62m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 140089620,
+          "chapter_or_schedule": "HCR",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "65f32069-b55d-45e2-b92a-a46fa8aff749",
+          "page_number": 1,
+          "table_or_drawing_ref": "HCR",
+          "verbatim_excerpt": "Curve Sr 155 | Ch 140+089.62m | R=230.000m"
+        }
+      ],
+      "expected_value_or_rule": ">= 250 m abs min (400 m desirable)",
+      "extracted_value": "230.0 m",
+      "focus_area": "TechnicalValidation",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "IRC:SP:84-2019 Clause 2.9",
+      "observation_id": "de1976c1-8b95-4c04-a207-4a7cb6eb1633",
+      "original_severity": "Critical",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "IRC-GEO-005"
+        }
+      },
+      "severity": "Critical",
+      "suggested_action": "Realign curve radius to >= 250 m (desirable >= 400 m) or document geometric exception.",
+      "title": "Horizontal Curve Radius 230.0 m < 250 m Absolute Minimum"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 143784840,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917784300Z",
+      "description": "`Curve Reports NH-753B.xlsx` reports horizontal curve `Curve Sr 189 | Ch 143+784.84m | R=230.000m` below IRC:SP:84 absolute minimum 250 m for plain/rolling terrain.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 143784840,
+          "chapter_or_schedule": "HCR",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "56dc105b-4451-47c3-945a-4b74f5ac7f83",
+          "page_number": 1,
+          "table_or_drawing_ref": "HCR",
+          "verbatim_excerpt": "Curve Sr 189 | Ch 143+784.84m | R=230.000m"
+        }
+      ],
+      "expected_value_or_rule": ">= 250 m abs min (400 m desirable)",
+      "extracted_value": "230.0 m",
+      "focus_area": "TechnicalValidation",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "IRC:SP:84-2019 Clause 2.9",
+      "observation_id": "3dbc6341-42fd-47fa-9878-6dc657b0a4c0",
+      "original_severity": "Critical",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "IRC-GEO-005"
+        }
+      },
+      "severity": "Critical",
+      "suggested_action": "Realign curve radius to >= 250 m (desirable >= 400 m) or document geometric exception.",
+      "title": "Horizontal Curve Radius 230.0 m < 250 m Absolute Minimum"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 150843290,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.917796100Z",
+      "description": "`Curve Reports NH-753B.xlsx` reports `Curve Sr 229 | Ch 150+843.29m | R=360.000m` below 400 m desirable radius and chainage is not covered in Schedule-D Annexure-II speed deviations.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 150843290,
+          "chapter_or_schedule": "HCR",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "566213d5-1f16-4d7d-b293-a0066c7b7b53",
+          "page_number": 1,
+          "table_or_drawing_ref": "HCR",
+          "verbatim_excerpt": "Curve Sr 229 | Ch 150+843.29m | R=360.000m"
+        }
+      ],
+      "expected_value_or_rule": ">= 400 m desirable (or declared in Schedule D)",
+      "extracted_value": "360.0 m",
+      "focus_area": "ScheduleCrossCheck",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "IRC:SP:84-2019 Clause 2.9 / Schedule D",
+      "observation_id": "8e5b162b-0835-42e6-bfbd-ccb1b38d48a2",
+      "original_severity": "Major",
+      "provenance": {
+        "CrossDocumentGraph": {
+          "check_id": "SCH-X-08"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Increase radius to >= 400 m or record speed/radius deviation in Schedule D.",
+      "title": "Sub-Desirable Curve Radius (360.0 m < 400 m) Outside Schedule D"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": 150250000,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.918073800Z",
+      "description": "`Schedule B (NH-753B).pdf` lists `MinorBridge #19 (Existing Ch 150+250)` using Existing Chainage inside a Design Chainage structure table.",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": null,
+          "chainage_mm": 150250000,
+          "chapter_or_schedule": "Section 7.3",
+          "crop_image_path": null,
+          "doc_id": "f44ce63a-bd5b-4836-a222-95092864b505",
+          "doc_name": "Schedule B (NH-753B).pdf",
+          "doc_role": "ScheduleB",
+          "evidence_id": "6f417e7e-4a08-4d4b-bd5f-89625c9fbb12",
+          "page_number": 40,
+          "table_or_drawing_ref": "Minor Bridge Table",
+          "verbatim_excerpt": "MinorBridge #19 (Existing Ch 150+250)"
+        }
+      ],
+      "expected_value_or_rule": "Design Chainage (km)",
+      "extracted_value": "MinorBridge #19 (Existing Ch 150+250)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "Schedule-B Structure Inventory Consistency",
+      "observation_id": "b4d184b5-f354-4d86-b219-fec678b778d1",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-CHN-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Convert and verify the structure's Design Chainage with a Chainage Equation table.",
+      "title": "Mixed Existing Chainage in Schedule B Design Table: MinorBridge #19 (Existing Ch 150+250)"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921242200Z",
+      "description": "29 cell(s) in sheet `REF1` of `Curve Reports NH-753B.xlsx` evaluate to Excel error `NA` (samples: R15C12, R34C12, R38C12, R42C12, R46C12).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R15C12, R34C12, R38C12, R42C12, R46C12",
+          "chainage_mm": null,
+          "chapter_or_schedule": "REF1",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "001997f8-db33-4cfd-b61f-e81bbf3b2510",
+          "page_number": 9,
+          "table_or_drawing_ref": "REF1",
+          "verbatim_excerpt": "NA across 29 cell(s): R15C12, R34C12, R38C12, R42C12, R46C12"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (29 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "cc649505-3530-47fa-aba9-d1cd630b1bed",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `REF1` (starting at R15C12, R34C12, R38C12, R42C12, R46C12).",
+      "title": "Spreadsheet Formula Error (NA × 29) in `Curve Reports NH-753B.xlsx` [REF1]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921245500Z",
+      "description": "22 cell(s) in sheet `e%` of `Curve Reports NH-753B.xlsx` evaluate to Excel error `NA` (samples: R7C2, R8C2, R9C2, R10C2, R12C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R7C2, R8C2, R9C2, R10C2, R12C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "e%",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "29a34395-a988-4744-abc9-38e8994546ab",
+          "page_number": 10,
+          "table_or_drawing_ref": "e%",
+          "verbatim_excerpt": "NA across 22 cell(s): R7C2, R8C2, R9C2, R10C2, R12C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (22 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "7e16b4b1-e0cc-4750-97ee-f66dea3bf744",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `e%` (starting at R7C2, R8C2, R9C2, R10C2, R12C2).",
+      "title": "Spreadsheet Formula Error (NA × 22) in `Curve Reports NH-753B.xlsx` [e%]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921247800Z",
+      "description": "1 cell(s) in sheet `e%` of `Curve Reports NH-753B.xlsx` evaluate to Excel error `Value` (samples: R3C6).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R3C6",
+          "chainage_mm": null,
+          "chapter_or_schedule": "e%",
+          "crop_image_path": null,
+          "doc_id": "0d017078-cb64-4885-9e3d-ea5a5927b7dc",
+          "doc_name": "Curve Reports NH-753B.xlsx",
+          "doc_role": "AlignmentData",
+          "evidence_id": "d1614efe-28af-4d7c-b5d5-9ff08d952791",
+          "page_number": 10,
+          "table_or_drawing_ref": "e%",
+          "verbatim_excerpt": "Value across 1 cell(s): R3C6"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Value (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "c9d1e763-522b-4d00-a0b5-904f35c951b8",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `e%` (starting at R3C6).",
+      "title": "Spreadsheet Formula Error (Value × 1) in `Curve Reports NH-753B.xlsx` [e%]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921251300Z",
+      "description": "13 cell(s) in sheet `ABS Light` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R7C2, R7C7, R9C2, R9C7).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R7C2, R7C7, R9C2, R9C7",
+          "chainage_mm": null,
+          "chapter_or_schedule": "ABS Light",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "02b46246-9347-4de6-87b3-8545dc2bafab",
+          "page_number": 57,
+          "table_or_drawing_ref": "ABS Light",
+          "verbatim_excerpt": "Ref across 13 cell(s): R1C1, R7C2, R7C7, R9C2, R9C7"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (13 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "ae68f236-26ec-4baf-a734-32cac8dca63e",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `ABS Light` (starting at R1C1, R7C2, R7C7, R9C2, R9C7).",
+      "title": "Spreadsheet Formula Error (Ref × 13) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS Light]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921254600Z",
+      "description": "8 cell(s) in sheet `ABS Retaining` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R6C4, R8C4, R10C4, R12C4).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R6C4, R8C4, R10C4, R12C4",
+          "chainage_mm": null,
+          "chapter_or_schedule": "ABS Retaining",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "4cf35230-0852-454b-8b42-65dc053f11a2",
+          "page_number": 61,
+          "table_or_drawing_ref": "ABS Retaining",
+          "verbatim_excerpt": "Ref across 8 cell(s): R1C1, R6C4, R8C4, R10C4, R12C4"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (8 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "e318e647-651b-4ef5-b092-bdfbca9884bd",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `ABS Retaining` (starting at R1C1, R6C4, R8C4, R10C4, R12C4).",
+      "title": "Spreadsheet Formula Error (Ref × 8) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS Retaining]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921257100Z",
+      "description": "3 cell(s) in sheet `ABS Retaining.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R8C4, R9C4, R10C4).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R8C4, R9C4, R10C4",
+          "chainage_mm": null,
+          "chapter_or_schedule": "ABS Retaining.",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "76affb5e-a760-4c27-8ecc-8ef2a68ffc98",
+          "page_number": 36,
+          "table_or_drawing_ref": "ABS Retaining.",
+          "verbatim_excerpt": "NA across 3 cell(s): R8C4, R9C4, R10C4"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (3 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "a856cfce-a6e2-4292-9739-ebdc781665a0",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `ABS Retaining.` (starting at R8C4, R9C4, R10C4).",
+      "title": "Spreadsheet Formula Error (NA × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS Retaining.]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921259200Z",
+      "description": "3 cell(s) in sheet `ABS-Re wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R15C3, R15C6, R15C7).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R15C3, R15C6, R15C7",
+          "chainage_mm": null,
+          "chapter_or_schedule": "ABS-Re wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "248b7559-74f2-44f7-a43d-b1514041259c",
+          "page_number": 38,
+          "table_or_drawing_ref": "ABS-Re wall",
+          "verbatim_excerpt": "Ref across 3 cell(s): R15C3, R15C6, R15C7"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (3 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "e450dfdb-48db-46d5-ad0b-8337521f1b53",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `ABS-Re wall` (starting at R15C3, R15C6, R15C7).",
+      "title": "Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS-Re wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921264400Z",
+      "description": "42 cell(s) in sheet `ABS. OF FURNITURE` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R7C2, R7C7, R9C2, R9C7).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R7C2, R7C7, R9C2, R9C7",
+          "chainage_mm": null,
+          "chapter_or_schedule": "ABS. OF FURNITURE",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "7851c693-1ccc-4241-877e-84a585c956dc",
+          "page_number": 55,
+          "table_or_drawing_ref": "ABS. OF FURNITURE",
+          "verbatim_excerpt": "Ref across 42 cell(s): R1C1, R7C2, R7C7, R9C2, R9C7"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (42 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "b5c7cbde-775c-40ef-9805-0436e3dd27eb",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `ABS. OF FURNITURE` (starting at R1C1, R7C2, R7C7, R9C2, R9C7).",
+      "title": "Spreadsheet Formula Error (Ref × 42) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [ABS. OF FURNITURE]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921267Z",
+      "description": "3 cell(s) in sheet `Abs-Misc` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R12C9, R13C9, R29C8).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R12C9, R13C9, R29C8",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Abs-Misc",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "dea0faae-58a8-4719-b7e7-7928da510413",
+          "page_number": 20,
+          "table_or_drawing_ref": "Abs-Misc",
+          "verbatim_excerpt": "Ref across 3 cell(s): R12C9, R13C9, R29C8"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (3 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "df467302-218a-41b8-972b-0e591030e71e",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Abs-Misc` (starting at R12C9, R13C9, R29C8).",
+      "title": "Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Abs-Misc]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921269900Z",
+      "description": "27 cell(s) in sheet `Abs-SR(Wid)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R6C2, R6C7, R8C2, R8C7, R10C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R6C2, R6C7, R8C2, R8C7, R10C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Abs-SR(Wid)",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "1f38ecbe-7e04-4155-8328-612be40555d5",
+          "page_number": 28,
+          "table_or_drawing_ref": "Abs-SR(Wid)",
+          "verbatim_excerpt": "Ref across 27 cell(s): R6C2, R6C7, R8C2, R8C7, R10C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (27 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "0c955c41-5324-4a7c-b33a-64662de01324",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Abs-SR(Wid)` (starting at R6C2, R6C7, R8C2, R8C7, R10C2).",
+      "title": "Spreadsheet Formula Error (Ref × 27) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Abs-SR(Wid)]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921272400Z",
+      "description": "17 cell(s) in sheet `Abs-Toll` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R12C4, R12C5, R12C7, R14C4).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R12C4, R12C5, R12C7, R14C4",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Abs-Toll",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "c6025b8b-fdf5-43d2-8351-7b173c7b9d9b",
+          "page_number": 14,
+          "table_or_drawing_ref": "Abs-Toll",
+          "verbatim_excerpt": "Ref across 17 cell(s): R1C1, R12C4, R12C5, R12C7, R14C4"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (17 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "67c6aa32-2952-4c5a-9c29-2dc4651731a4",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Abs-Toll` (starting at R1C1, R12C4, R12C5, R12C7, R14C4).",
+      "title": "Spreadsheet Formula Error (Ref × 17) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Abs-Toll]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921277100Z",
+      "description": "132 cell(s) in sheet `CD Works` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R6C16, R6C22, R7C16, R7C22, R8C16).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R6C16, R6C22, R7C16, R7C22, R8C16",
+          "chainage_mm": null,
+          "chapter_or_schedule": "CD Works",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "17ca5414-e702-4865-99d8-137b561f6b1d",
+          "page_number": 70,
+          "table_or_drawing_ref": "CD Works",
+          "verbatim_excerpt": "Ref across 132 cell(s): R6C16, R6C22, R7C16, R7C22, R8C16"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (132 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "c3ebb7d5-283c-48e1-a9cf-e22dc73ea292",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `CD Works` (starting at R6C16, R6C22, R7C16, R7C22, R8C16).",
+      "title": "Spreadsheet Formula Error (Ref × 132) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [CD Works]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921282Z",
+      "description": "136 cell(s) in sheet `Ch. Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R33C8, R34C8, R35C8, R36C8, R37C8).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R33C8, R34C8, R35C8, R36C8, R37C8",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Ch. Retaining wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "36f27e5c-ba50-47a9-8653-1d80c4e76cd5",
+          "page_number": 65,
+          "table_or_drawing_ref": "Ch. Retaining wall",
+          "verbatim_excerpt": "NA across 136 cell(s): R33C8, R34C8, R35C8, R36C8, R37C8"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (136 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "f4f3b82e-db83-4947-a5b5-d3c6114bff8e",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Ch. Retaining wall` (starting at R33C8, R34C8, R35C8, R36C8, R37C8).",
+      "title": "Spreadsheet Formula Error (NA × 136) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Ch. Retaining wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921284200Z",
+      "description": "1 cell(s) in sheet `Ch. Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Ch. Retaining wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "6473c7f7-0138-4cbe-b7ed-80ec519459aa",
+          "page_number": 65,
+          "table_or_drawing_ref": "Ch. Retaining wall",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "1c6a58e8-354b-4641-a5d6-52cc814bf11a",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Ch. Retaining wall` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Ch. Retaining wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921287700Z",
+      "description": "41 cell(s) in sheet `Crash Barrier Qty` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R4C10, R5C10, R6C10, R8C10, R9C10).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R4C10, R5C10, R6C10, R8C10, R9C10",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Crash Barrier Qty",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "8a720e95-627e-46d9-aca4-9fe1e8a8f4b1",
+          "page_number": 54,
+          "table_or_drawing_ref": "Crash Barrier Qty",
+          "verbatim_excerpt": "NA across 41 cell(s): R4C10, R5C10, R6C10, R8C10, R9C10"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (41 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "9d391f51-00fe-4292-bc11-e5c885f35b95",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Crash Barrier Qty` (starting at R4C10, R5C10, R6C10, R8C10, R9C10).",
+      "title": "Spreadsheet Formula Error (NA × 41) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Crash Barrier Qty]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921290300Z",
+      "description": "3 cell(s) in sheet `Crash Barrier Qty` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R58C2, R59C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R58C2, R59C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Crash Barrier Qty",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "f710098b-c700-4d97-886f-a772ddadda27",
+          "page_number": 54,
+          "table_or_drawing_ref": "Crash Barrier Qty",
+          "verbatim_excerpt": "Ref across 3 cell(s): R1C1, R58C2, R59C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (3 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "4145c94f-9e13-479f-ae7d-e9233bb6d3ef",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Crash Barrier Qty` (starting at R1C1, R58C2, R59C2).",
+      "title": "Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Crash Barrier Qty]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921294Z",
+      "description": "39 cell(s) in sheet `Fill Volume Quantity` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R8C2, R8C3, R8C10, R8C11, R8C15).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R8C2, R8C3, R8C10, R8C11, R8C15",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Fill Volume Quantity",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "ade897f9-2d5c-4d27-b9c7-8a2256c72356",
+          "page_number": 12,
+          "table_or_drawing_ref": "Fill Volume Quantity",
+          "verbatim_excerpt": "Ref across 39 cell(s): R8C2, R8C3, R8C10, R8C11, R8C15"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (39 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "41512e55-249d-4ac4-911f-15fe8e611d47",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Fill Volume Quantity` (starting at R8C2, R8C3, R8C10, R8C11, R8C15).",
+      "title": "Spreadsheet Formula Error (Ref × 39) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Fill Volume Quantity]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921296600Z",
+      "description": "2 cell(s) in sheet `Grade Seperator` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R22C17, R23C17).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R22C17, R23C17",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Grade Seperator",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "7ef980a2-8766-41dd-a5ad-25685ed8d87e",
+          "page_number": 71,
+          "table_or_drawing_ref": "Grade Seperator",
+          "verbatim_excerpt": "NA across 2 cell(s): R22C17, R23C17"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (2 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "83113568-5508-4c13-8e31-6e209110eaf4",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Grade Seperator` (starting at R22C17, R23C17).",
+      "title": "Spreadsheet Formula Error (NA × 2) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Grade Seperator]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921300100Z",
+      "description": "5 cell(s) in sheet `Grade Seperator` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R22C16, R22C19, R23C16, R23C19, R25C19).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R22C16, R22C19, R23C16, R23C19, R25C19",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Grade Seperator",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "048e2af2-58dd-4afd-97ba-e8c0c9cb198b",
+          "page_number": 71,
+          "table_or_drawing_ref": "Grade Seperator",
+          "verbatim_excerpt": "Ref across 5 cell(s): R22C16, R22C19, R23C16, R23C19, R25C19"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (5 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "409f3301-048e-4395-85ca-d5ca49af4b76",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Grade Seperator` (starting at R22C16, R22C19, R23C16, R23C19, R25C19).",
+      "title": "Spreadsheet Formula Error (Ref × 5) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Grade Seperator]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921302800Z",
+      "description": "13 cell(s) in sheet `IMS` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Div0` (samples: R6C7, R7C8, R8C8, R9C8, R13C7).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R6C7, R7C8, R8C8, R9C8, R13C7",
+          "chainage_mm": null,
+          "chapter_or_schedule": "IMS",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "6384c3af-f58e-4432-8a1b-f2406bec212f",
+          "page_number": 74,
+          "table_or_drawing_ref": "IMS",
+          "verbatim_excerpt": "Div0 across 13 cell(s): R6C7, R7C8, R8C8, R9C8, R13C7"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Div0 (13 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "ca06e328-a7c3-4ef2-8459-dc9932f0fc63",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `IMS` (starting at R6C7, R7C8, R8C8, R9C8, R13C7).",
+      "title": "Spreadsheet Formula Error (Div0 × 13) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [IMS]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921304900Z",
+      "description": "1 cell(s) in sheet `IMS` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "IMS",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "ba6e294f-786f-4f03-b1c9-f0719ec141d6",
+          "page_number": 74,
+          "table_or_drawing_ref": "IMS",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "e98e9c4f-3464-4d6f-aa50-8e22215bb57d",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `IMS` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [IMS]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921311900Z",
+      "description": "264 cell(s) in sheet `MEAS. OF FURNITURE` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R11C2, R11C3, R11C6, R11C9).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R11C2, R11C3, R11C6, R11C9",
+          "chainage_mm": null,
+          "chapter_or_schedule": "MEAS. OF FURNITURE",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "50e71a99-01ee-4773-96df-6d51ae04514f",
+          "page_number": 56,
+          "table_or_drawing_ref": "MEAS. OF FURNITURE",
+          "verbatim_excerpt": "Ref across 264 cell(s): R1C1, R11C2, R11C3, R11C6, R11C9"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (264 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "5602694b-a614-4bec-99a5-43910f945658",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `MEAS. OF FURNITURE` (starting at R1C1, R11C2, R11C3, R11C6, R11C9).",
+      "title": "Spreadsheet Formula Error (Ref × 264) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MEAS. OF FURNITURE]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921314800Z",
+      "description": "38 cell(s) in sheet `MES Light` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R9C5, R9C9, R10C5, R10C9).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R9C5, R9C9, R10C5, R10C9",
+          "chainage_mm": null,
+          "chapter_or_schedule": "MES Light",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "5979a86f-06e2-4df5-8153-d60c3301ce44",
+          "page_number": 58,
+          "table_or_drawing_ref": "MES Light",
+          "verbatim_excerpt": "Ref across 38 cell(s): R1C1, R9C5, R9C9, R10C5, R10C9"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (38 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "33ec7915-f277-436f-8406-78e9fe15c490",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `MES Light` (starting at R1C1, R9C5, R9C9, R10C5, R10C9).",
+      "title": "Spreadsheet Formula Error (Ref × 38) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Light]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921319900Z",
+      "description": "23 cell(s) in sheet `MES Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R7C2, R15C2, R22C2, R29C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R7C2, R15C2, R22C2, R29C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "MES Retaining wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "a8615ea4-a1ac-4c43-8142-beb0c4618e23",
+          "page_number": 62,
+          "table_or_drawing_ref": "MES Retaining wall",
+          "verbatim_excerpt": "Ref across 23 cell(s): R1C1, R7C2, R15C2, R22C2, R29C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (23 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "40364ec0-cc7b-4180-a93d-cfe274187176",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `MES Retaining wall` (starting at R1C1, R7C2, R15C2, R22C2, R29C2).",
+      "title": "Spreadsheet Formula Error (Ref × 23) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Retaining wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921322700Z",
+      "description": "1 cell(s) in sheet `MES Sesa Retaining wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R45C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R45C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "MES Sesa Retaining wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "0bb18baf-134e-4a4c-ac64-f1f68c4c1b56",
+          "page_number": 66,
+          "table_or_drawing_ref": "MES Sesa Retaining wall",
+          "verbatim_excerpt": "Ref across 1 cell(s): R45C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "6715a095-5bd6-4aa0-bace-1567fdd2852e",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `MES Sesa Retaining wall` (starting at R45C2).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Sesa Retaining wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921324700Z",
+      "description": "1 cell(s) in sheet `MES Toe Wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R32C3).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R32C3",
+          "chainage_mm": null,
+          "chapter_or_schedule": "MES Toe Wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "b00f67b9-0a1a-4076-ba70-2da0477f4a4b",
+          "page_number": 32,
+          "table_or_drawing_ref": "MES Toe Wall",
+          "verbatim_excerpt": "Ref across 1 cell(s): R32C3"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "96955b40-e6e3-48a4-a450-47d28fb1b6b3",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `MES Toe Wall` (starting at R32C3).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [MES Toe Wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921326800Z",
+      "description": "1 cell(s) in sheet `Major Bridge` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Major Bridge",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "6ae47a83-583d-4370-a7eb-ce35ca0ba149",
+          "page_number": 69,
+          "table_or_drawing_ref": "Major Bridge",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "0dd56195-230e-49fc-897c-1f10991a12cd",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Major Bridge` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Major Bridge]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921330100Z",
+      "description": "6 cell(s) in sheet `Mes-RE Wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R64C9, R64C10, R66C9, R66C10, R67C9).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R64C9, R64C10, R66C9, R66C10, R67C9",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Mes-RE Wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "ded4e371-5906-4f4b-8a9c-28809765aea2",
+          "page_number": 39,
+          "table_or_drawing_ref": "Mes-RE Wall",
+          "verbatim_excerpt": "Ref across 6 cell(s): R64C9, R64C10, R66C9, R66C10, R67C9"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (6 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "e5b05ce7-4799-46f9-9c30-6c27193172b7",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Mes-RE Wall` (starting at R64C9, R64C10, R66C9, R66C10, R67C9).",
+      "title": "Spreadsheet Formula Error (Ref × 6) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-RE Wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921333300Z",
+      "description": "4 cell(s) in sheet `Mes-SR(RE)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R30C16, R30C18, R49C16, R49C18).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R30C16, R30C18, R49C16, R49C18",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Mes-SR(RE)",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "14b0a23e-1439-4c60-8545-cd6890a1b625",
+          "page_number": 17,
+          "table_or_drawing_ref": "Mes-SR(RE)",
+          "verbatim_excerpt": "Ref across 4 cell(s): R30C16, R30C18, R49C16, R49C18"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (4 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "535ccdd4-d635-40fc-8f60-b921d6420168",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Mes-SR(RE)` (starting at R30C16, R30C18, R49C16, R49C18).",
+      "title": "Spreadsheet Formula Error (Ref × 4) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-SR(RE)]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921338200Z",
+      "description": "145 cell(s) in sheet `Mes-SR(Wid)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R10C6, R10C7, R10C9, R11C2, R11C3).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R10C6, R10C7, R10C9, R11C2, R11C3",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Mes-SR(Wid)",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "7b4bd712-5a62-434e-921f-65b8af5534c7",
+          "page_number": 29,
+          "table_or_drawing_ref": "Mes-SR(Wid)",
+          "verbatim_excerpt": "Ref across 145 cell(s): R10C6, R10C7, R10C9, R11C2, R11C3"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (145 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "835ec209-ebf2-4956-8294-2564ef4e0309",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Mes-SR(Wid)` (starting at R10C6, R10C7, R10C9, R11C2, R11C3).",
+      "title": "Spreadsheet Formula Error (Ref × 145) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-SR(Wid)]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921340700Z",
+      "description": "18 cell(s) in sheet `Mes-Toll` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R35C7, R88C7, R89C7, R90C7, R95C7).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R35C7, R88C7, R89C7, R90C7, R95C7",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Mes-Toll",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "7affa566-3db6-45e2-a21e-f0a4a3b437bd",
+          "page_number": 15,
+          "table_or_drawing_ref": "Mes-Toll",
+          "verbatim_excerpt": "Ref across 18 cell(s): R35C7, R88C7, R89C7, R90C7, R95C7"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (18 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "c54343a5-e7fc-4e34-a597-775c4c5b724c",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Mes-Toll` (starting at R35C7, R88C7, R89C7, R90C7, R95C7).",
+      "title": "Spreadsheet Formula Error (Ref × 18) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Mes-Toll]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921343200Z",
+      "description": "15 cell(s) in sheet `Minor Bridge` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R5C22, R6C22, R7C22, R8C22, R9C22).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R5C22, R6C22, R7C22, R8C22, R9C22",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Minor Bridge",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "76b4b1e3-316b-47f0-b3e8-b6f6ff7bbe82",
+          "page_number": 68,
+          "table_or_drawing_ref": "Minor Bridge",
+          "verbatim_excerpt": "NA across 15 cell(s): R5C22, R6C22, R7C22, R8C22, R9C22"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (15 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "4bb241d0-bb34-4f42-82ba-418e2a652a61",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Minor Bridge` (starting at R5C22, R6C22, R7C22, R8C22, R9C22).",
+      "title": "Spreadsheet Formula Error (NA × 15) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921345800Z",
+      "description": "5 cell(s) in sheet `Minor Bridge` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R27C24, R28C24, R32C25, R33C25).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R27C24, R28C24, R32C25, R33C25",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Minor Bridge",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "e88b1945-8cbf-4255-9b47-db8f8964a25d",
+          "page_number": 68,
+          "table_or_drawing_ref": "Minor Bridge",
+          "verbatim_excerpt": "Ref across 5 cell(s): R1C1, R27C24, R28C24, R32C25, R33C25"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (5 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "283f932a-a2c7-4054-9410-d7027403e7f5",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Minor Bridge` (starting at R1C1, R27C24, R28C24, R32C25, R33C25).",
+      "title": "Spreadsheet Formula Error (Ref × 5) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921348100Z",
+      "description": "15 cell(s) in sheet `Minor Bridge (2)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R5C20, R6C20, R7C20, R8C20, R9C20).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R5C20, R6C20, R7C20, R8C20, R9C20",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Minor Bridge (2)",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "92240329-049e-4aa3-9bd3-404fe5d15113",
+          "page_number": 67,
+          "table_or_drawing_ref": "Minor Bridge (2)",
+          "verbatim_excerpt": "NA across 15 cell(s): R5C20, R6C20, R7C20, R8C20, R9C20"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (15 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "1dcab9d9-4d9e-4913-8379-359621e4113c",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Minor Bridge (2)` (starting at R5C20, R6C20, R7C20, R8C20, R9C20).",
+      "title": "Spreadsheet Formula Error (NA × 15) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge (2)]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921350300Z",
+      "description": "5 cell(s) in sheet `Minor Bridge (2)` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R27C22, R28C22, R32C23, R33C23).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R27C22, R28C22, R32C23, R33C23",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Minor Bridge (2)",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "7a889e0c-63c8-48f1-9949-072e00155a26",
+          "page_number": 67,
+          "table_or_drawing_ref": "Minor Bridge (2)",
+          "verbatim_excerpt": "Ref across 5 cell(s): R1C1, R27C22, R28C22, R32C23, R33C23"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (5 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "db663a3c-d19e-4260-8f82-0cce33ab5053",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Minor Bridge (2)` (starting at R1C1, R27C22, R28C22, R32C23, R33C23).",
+      "title": "Spreadsheet Formula Error (Ref × 5) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Minor Bridge (2)]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921352700Z",
+      "description": "21 cell(s) in sheet `Net Cut Fill Volume.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R8C2, R9C2, R10C2, R11C2, R12C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R8C2, R9C2, R10C2, R11C2, R12C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Net Cut Fill Volume.",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "f5f1043e-6fba-445f-9fa7-9e82963f0fc2",
+          "page_number": 13,
+          "table_or_drawing_ref": "Net Cut Fill Volume.",
+          "verbatim_excerpt": "Ref across 21 cell(s): R8C2, R9C2, R10C2, R11C2, R12C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (21 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "80d07a68-79a1-42a4-a5e2-b29c9fcf9d38",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Net Cut Fill Volume.` (starting at R8C2, R9C2, R10C2, R11C2, R12C2).",
+      "title": "Spreadsheet Formula Error (Ref × 21) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Net Cut Fill Volume.]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921356800Z",
+      "description": "84 cell(s) in sheet `Normative` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R12C1, R14C3, R14C6, R14C7, R14C9).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R12C1, R14C3, R14C6, R14C7, R14C9",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Normative",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "df0538d9-eecf-4af7-b552-f0dddacc4c51",
+          "page_number": 1,
+          "table_or_drawing_ref": "Normative",
+          "verbatim_excerpt": "Ref across 84 cell(s): R12C1, R14C3, R14C6, R14C7, R14C9"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (84 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "5cdcfe96-092b-4d16-bdf0-aa221ed0c1f1",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Normative` (starting at R12C1, R14C3, R14C6, R14C7, R14C9).",
+      "title": "Spreadsheet Formula Error (Ref × 84) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Normative]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921358800Z",
+      "description": "1 cell(s) in sheet `Railway Structures` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R6C18).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R6C18",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Railway Structures",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "261011bf-26c0-4f97-8bf7-0f911f6732a3",
+          "page_number": 72,
+          "table_or_drawing_ref": "Railway Structures",
+          "verbatim_excerpt": "NA across 1 cell(s): R6C18"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "737d29c5-ef11-46c0-8783-3f6a9d71582c",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Railway Structures` (starting at R6C18).",
+      "title": "Spreadsheet Formula Error (NA × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Railway Structures]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921361100Z",
+      "description": "3 cell(s) in sheet `Railway Structures` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R25C19, R26C19).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R25C19, R26C19",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Railway Structures",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "714efaa2-5536-4804-94cb-b23543b24dbd",
+          "page_number": 72,
+          "table_or_drawing_ref": "Railway Structures",
+          "verbatim_excerpt": "Ref across 3 cell(s): R1C1, R25C19, R26C19"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (3 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "664d4a78-054e-4290-918d-e527957a8a04",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Railway Structures` (starting at R1C1, R25C19, R26C19).",
+      "title": "Spreadsheet Formula Error (Ref × 3) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Railway Structures]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921363200Z",
+      "description": "1 cell(s) in sheet `Retaining Wall Standard Dim.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Retaining Wall Standard Dim.",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "4d085368-d190-42fe-92dc-ced44c603902",
+          "page_number": 63,
+          "table_or_drawing_ref": "Retaining Wall Standard Dim.",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "7298ccde-87d3-4460-a86d-443509b39b7c",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Retaining Wall Standard Dim.` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Retaining Wall Standard Dim.]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921365600Z",
+      "description": "1 cell(s) in sheet `Standard Retaining wall Qty` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Standard Retaining wall Qty",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "ed2ba222-e06b-4a29-9dc2-cfbc42f8462b",
+          "page_number": 59,
+          "table_or_drawing_ref": "Standard Retaining wall Qty",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "e5302283-5515-4bdb-b4c8-5881a6f12c27",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Standard Retaining wall Qty` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Standard Retaining wall Qty]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921367700Z",
+      "description": "1 cell(s) in sheet `Std Qty BR wall` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Std Qty BR wall",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "dd364cf4-1eb2-4ea4-a8ec-e2674c867a1e",
+          "page_number": 60,
+          "table_or_drawing_ref": "Std Qty BR wall",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "5bb8d8cc-6e44-4e00-b727-f12463b7fa48",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Std Qty BR wall` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Std Qty BR wall]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921372500Z",
+      "description": "128 cell(s) in sheet `Summ-Junction` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R10C3, R11C3, R12C3, R13C3, R14C3).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R10C3, R11C3, R12C3, R13C3, R14C3",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Summ-Junction",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "efa42841-a360-4bf0-907e-99ae2d79f957",
+          "page_number": 53,
+          "table_or_drawing_ref": "Summ-Junction",
+          "verbatim_excerpt": "NA across 128 cell(s): R10C3, R11C3, R12C3, R13C3, R14C3"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (128 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "03f92904-f1e1-4490-8089-eda78d8606b6",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Summ-Junction` (starting at R10C3, R11C3, R12C3, R13C3, R14C3).",
+      "title": "Spreadsheet Formula Error (NA × 128) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Summ-Junction]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921375200Z",
+      "description": "12 cell(s) in sheet `Summ-Junction` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1, R151C2, R152C2, R153C2, R154C2).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1, R151C2, R152C2, R153C2, R154C2",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Summ-Junction",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "67a8b188-483e-4c02-b102-2224bbecdc1a",
+          "page_number": 53,
+          "table_or_drawing_ref": "Summ-Junction",
+          "verbatim_excerpt": "Ref across 12 cell(s): R1C1, R151C2, R152C2, R153C2, R154C2"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (12 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "8ef580bd-6395-47e7-8116-a271db304749",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Summ-Junction` (starting at R1C1, R151C2, R152C2, R153C2, R154C2).",
+      "title": "Spreadsheet Formula Error (Ref × 12) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Summ-Junction]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921377800Z",
+      "description": "1 cell(s) in sheet `Summary Str.` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "Summary Str.",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "3a631ada-c57a-4c02-870c-b14c5175c2c8",
+          "page_number": 64,
+          "table_or_drawing_ref": "Summary Str.",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "50558a2d-4c9b-4533-8c86-3ff3df68ac00",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `Summary Str.` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [Summary Str.]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921380300Z",
+      "description": "12 cell(s) in sheet `TCS Schedule` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `NA` (samples: R14C26, R14C27, R24C26, R24C27, R30C26).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R14C26, R14C27, R24C26, R24C27, R30C26",
+          "chainage_mm": null,
+          "chapter_or_schedule": "TCS Schedule",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "8976b4db-a714-4321-bbcb-3fca85b66b22",
+          "page_number": 30,
+          "table_or_drawing_ref": "TCS Schedule",
+          "verbatim_excerpt": "NA across 12 cell(s): R14C26, R14C27, R24C26, R24C27, R30C26"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "NA (12 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "622b664b-c600-453a-996c-b300c06efec9",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `TCS Schedule` (starting at R14C26, R14C27, R24C26, R24C27, R30C26).",
+      "title": "Spreadsheet Formula Error (NA × 12) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [TCS Schedule]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921383300Z",
+      "description": "25 cell(s) in sheet `UTILITY` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Div0` (samples: R28C8, R30C8, R32C8, R34C8, R36C8).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R28C8, R30C8, R32C8, R34C8, R36C8",
+          "chainage_mm": null,
+          "chapter_or_schedule": "UTILITY",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "af292979-f2a2-494e-8ebf-fdf70172dab9",
+          "page_number": 73,
+          "table_or_drawing_ref": "UTILITY",
+          "verbatim_excerpt": "Div0 across 25 cell(s): R28C8, R30C8, R32C8, R34C8, R36C8"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Div0 (25 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "619dd780-f3dc-4b50-bf85-568d44a6252c",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `UTILITY` (starting at R28C8, R30C8, R32C8, R34C8, R36C8).",
+      "title": "Spreadsheet Formula Error (Div0 × 25) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [UTILITY]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 1.0,
+      "created_at": "2026-11-29T19:06:48.921385200Z",
+      "description": "1 cell(s) in sheet `UTILITY` of `Cost Estimate - Road works (R4) (15.09.2026).xlsx` evaluate to Excel error `Ref` (samples: R1C1).",
+      "evidence": [
+        {
+          "bbox_norm": null,
+          "cell_or_line_ref": "R1C1",
+          "chainage_mm": null,
+          "chapter_or_schedule": "UTILITY",
+          "crop_image_path": null,
+          "doc_id": "3a217bd7-9e7f-4ab0-a3c3-ccf976f76c19",
+          "doc_name": "Cost Estimate - Road works (R4) (15.09.2026).xlsx",
+          "doc_role": "BoqCostEstimate",
+          "evidence_id": "24caca64-102e-43a5-b816-c53a820e1cbb",
+          "page_number": 73,
+          "table_or_drawing_ref": "UTILITY",
+          "verbatim_excerpt": "Ref across 1 cell(s): R1C1"
+        }
+      ],
+      "expected_value_or_rule": "Valid numeric formula evaluation",
+      "extracted_value": "Ref (1 cells)",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "BOQ & Engineering Spreadsheet Integrity",
+      "observation_id": "c4dad02b-c3cc-49d6-8611-aa3f3d1ae945",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Fix broken formula references in sheet `UTILITY` (starting at R1C1).",
+      "title": "Spreadsheet Formula Error (Ref × 1) in `Cost Estimate - Road works (R4) (15.09.2026).xlsx` [UTILITY]"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.923458200Z",
+      "description": "Items `1` and `3` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "1 & 3",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "5373df8c-e8dd-4bc2-b734-2adf7a75e4da",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `ABS Light`"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.923463900Z",
+      "description": "Items `1` and `4` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "1 & 4",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "b2b47422-c718-4144-ad6a-2406b811d71f",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `ABS Light`"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.923511800Z",
+      "description": "Items `3` and `4` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "3 & 4",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "c863c067-d81e-448b-8cb2-800ddd751267",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `ABS Light`"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.925233Z",
+      "description": "Items `14` and `15` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "14 & 15",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "3e83b9eb-4f41-4b95-8c27-2ab02eca35c7",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `Abs-Furniture`"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.926333400Z",
+      "description": "Items `9` and `10` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "9 & 10",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "4a84c187-4c04-4d36-a358-9cc307b08a39",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `Abs-MCW(Wid)`"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.927590900Z",
+      "description": "Items `2` and `6` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "2 & 6",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "9cf262d3-45c6-4f84-9b84-e79b6d66ebef",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `ABS. OF FURNITURE`"
+    },
+    {
+      "chainage_end_mm": null,
+      "chainage_start_mm": null,
+      "confidence": 0.9200000166893005,
+      "created_at": "2026-11-29T19:06:48.928443800Z",
+      "description": "Items `9` and `10` share identical unit/clause and >=90% description overlap.",
+      "evidence": [],
+      "expected_value_or_rule": "Unique non-duplicated BOQ line items",
+      "extracted_value": "9 & 10",
+      "focus_area": "CompletenessConsistency",
+      "hitl_status": "Pending",
+      "machine_generated": true,
+      "normative_code_clause": "MoRTH BOQ Deduplication",
+      "observation_id": "dcd457fb-18f6-4d91-a20d-8a7320267d8c",
+      "original_severity": "Major",
+      "provenance": {
+        "DeterministicRule": {
+          "rule_id": "CMP-BOQ-01"
+        }
+      },
+      "severity": "Major",
+      "suggested_action": "Verify whether the second line item is duplicated or applies to a distinct sub-head.",
+      "title": "Potential Duplicate BOQ Item in `Abs-SR(Wid)`"
+    }
+  ],
+  "summary": {
+    "advisory": 0,
+    "critical": 4,
+    "major": 60,
+    "minor": 1,
+    "project_title": "NHAI DPR Appraisal",
+    "total_observations": 65
+  }
+}

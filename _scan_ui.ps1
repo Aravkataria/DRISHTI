@@ -8,7 +8,20 @@ Stop-Process -Name nhai-dpr-reviewer -Force -ErrorAction SilentlyContinue
 Start-Sleep -Milliseconds 300
 $AppDir = "$PSScriptRoot\dist\nhai-dpr-reviewer-win7-x64"
 $Exe = "$AppDir\nhai-dpr-reviewer.exe"
-$OutDir = "$AppDir\data"
+if (-not (Test-Path $Exe)) {
+    $Exe = "$PSScriptRoot\nhai-dpr-reviewer\target\release\dpr-cli.exe"
+}
+if (-not (Test-Path $Exe)) {
+    Write-Host "[Error] Compiled binary not found. Build with: cd nhai-dpr-reviewer; cargo build --release -p dpr-cli" -ForegroundColor Red
+    Write-Host "        Or download the portable Windows release from https://github.com/Aravkataria/DRISHTI/releases" -ForegroundColor Yellow
+    exit 1
+}
+if (-not (Test-Path $InputDir)) {
+    Write-Host "[Error] Input DPR folder not found: $InputDir" -ForegroundColor Red
+    Write-Host "        Pass a DPR directory: .\scan `"C:\path\to\dpr_folder`"" -ForegroundColor Yellow
+    exit 1
+}
+$OutDir = if (Test-Path "$AppDir\data") { "$AppDir\data" } else { "$PSScriptRoot\sample_outputs" }
 $ModelsDir = "$AppDir\models"
 
 Write-Host "===========================================================================" -ForegroundColor Cyan
